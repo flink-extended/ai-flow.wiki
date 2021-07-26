@@ -182,7 +182,7 @@ On the other hand, `read_dataset()` and `train()` are of another type. We call t
 
 In Flink AI Flow, `Channel` represents the output of AINodes. More vividly, `Channel` is one end of the `DataEdge`. The following picture shows the relation among `AINodes`, `DataEdges` and `Channels`:
 
-![](images/tutorial/channels.png)
+[[/images/tutorial/channels.png | channels]]
 
 In the example, AINode N0 has 3 outputs(i.e., 3 channels whose source node is N0). We can make N1 accepts the c0 and c1 channels and N2 accepts c1 and c2 channels. Accordingly, there are 4 DataEdges in all. With such design, we can manipulate the data dependencies more flexibly and reuse the data easier.
 
@@ -378,7 +378,7 @@ python workflows/tutorial_workflow/tutorial_workflow.py
 
 Once the bash command returns(it should take no longer than 1 minute), go to check the airflow WebUI to see if the workflow is submitted successfully. If it is success, wait a minute(because we set the training job to be executed every 1 minute in the yaml file) then you can see the graph like this:
 
-![success_workflow.png](images/tutorial/success_workflow.png)
+[[/images/tutorial/success_workflow.png|success_workflow]]
 
 You can view the prediction output under in the file `examples/tutorial_project/workflows/tutorial_workflow/predict_result.csv` as well.
 
