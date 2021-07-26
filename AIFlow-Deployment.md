@@ -1,7 +1,7 @@
 # Overview
 In this guide, we will demonstrate how to deploy AIFlow with Airflow as the scheduler and MySQL as the database.
 
-The image below shows the components of an AIFlow deployment. AIFlow Server is the main component, which is responsible for submitting workflows to the scheduler, manage the life cycle of the workflows, and bookkeeping the metadata of the AIFlow projects. Notification service is used to handle event sending and event listening during scheduling and running the workflows. The scheduler should support event-based scheduling and is responsible for scheduling the workflow. All the components above need a database, and we use MySQL as the database.
+The image below shows the components of an AIFlow deployment. AIFlow Server is the main component, which is responsible for submitting workflows to the scheduler, manage the life cycle of the workflows, and bookkeeping the metadata of the AIFlow projects. Notification service is used to handle event sending and event listening. The scheduler should support event-based scheduling and is responsible for scheduling the workflow. All the components above need a database, and we use MySQL as the database.
 
 [[/images/AIFlow-Deploy-Overview.png|AIFlow Deployment Overview]]
 
@@ -10,10 +10,10 @@ Before we start deploying the components, you need to install the AIFlow with th
 ```
 pip install aiflow
 ```
-or you can install the aiflow from source.
+or you can install the aiflow from the source code.
 
 # Database setup
-Before we start deploying AIFlow, let's creat the database we are going to use. In this guide, we will create one database for each components. You can create the database with the following command:
+Before we start deploying AIFlow, let's create the database we are going to use. In this guide, we will create one database for each component. You can create the database with the following command:
 ```
 CREATE DATABASE airflow CHARACTER SET UTF8mb3 COLLATE utf8_general_ci;
 CREATE DATABASE aiflow CHARACTER SET UTF8mb3 COLLATE utf8_general_ci;
@@ -52,7 +52,7 @@ optional arguments:
 If you see "Notification master started.", the notification service is successfully started.
 
 # Airflow As Scheduler
-We use Airflow, which is enhanced with an event based scheduler, as our scheduler.
+We use enhanced Airflow as an event-based scheduler.
 
 1. Set environment variable
 ```
@@ -61,7 +61,7 @@ export MYSQL_CONN=mysql://username:password@database/table
 ```
 
 2. Prepare the Airflow Configuration.
-Running the following script will create a airflow.cfg at the $AIRFLOW_HOME directory that it is configured to use the event based scheduler.
+Running the following script will create an airflow.cfg at the $AIRFLOW_HOME directory. It is configured to use the event-based scheduler.
 ```
 cd ${AIRFLOW_HOME}
 
@@ -102,13 +102,13 @@ airflow users create \
 AIRFLOW_DEPLOY_PATH="${AIRFLOW_HOME}/airflow_deploy"
 airflow event_scheduler --subdir=${AIRFLOW_DEPLOY_PATH} --server-uri ${NOTIFICATION_SERVICE_URI}
 ```
-Note that the default server-uri is localhost:50052, you may need to set the server-uri to match the notifcation service we started.
+Note that the default server-uri is localhost:50052, you may need to set the server-uri to match the notification service we started.
 
 6. Start airflow webserver
 ```
 airflow webserver
 ```
-After the webserver started, you should see the log print out the port it is listening on. And you should be after to log in with the Admin user.
+After the webserver started, you should see the log print out the port it is listening on. And you should be able to log in with the Admin user created.
 
 # AIFlow Server
 AIFlow server and the airflow scheduler should run on the same machine, as they rely on the filesystem to submit workflow.
@@ -138,7 +138,7 @@ start_default_notification: False
 # uri of the notification service. Use the server_ip: server_port if not set.
 notification_uri: localhost:50052
 
-# whether to start the meta data service, default is True
+# whether to start the metadata service, default is True
 #start_meta_service: True
 
 # whether to start the model center service, default is True
