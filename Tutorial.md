@@ -378,7 +378,7 @@ python workflows/tutorial_workflow/tutorial_workflow.py
 
 Once the bash command returns(it should take no longer than 1 minute), go to check the airflow WebUI to see if the workflow is submitted successfully. If it is success, wait a minute(because we set the training job to be executed every 1 minute in the yaml file) then you can see the graph like this:
 
-![](images/tutorial/success_workflow.png)
+![success_workflow.png](images/tutorial/success_workflow.png)
 
 You can view the prediction output under in the file `examples/tutorial_project/workflows/tutorial_workflow/predict_result.csv` as well.
 
