@@ -3,7 +3,7 @@ In this guide, we will demonstrate how to deploy AIFlow with Airflow as the sche
 
 The image below shows the components of an AIFlow deployment. AIFlow Server is the main component, which is responsible for submitting workflows to the scheduler, manage the life cycle of the workflows, and bookkeeping the metadata of the AIFlow projects. Notification service is used to handle event sending and event listening during scheduling and running the workflows. The scheduler should support event-based scheduling and is responsible for scheduling the workflow. All the components above need a database, and we use MySQL as the database.
 
-
+[[/images/AIFlow-Deploy-Overview.png|AIFlow Deployment Overview]]
 
 # Install AIFlow
 Before we start deploying the components, you need to install the AIFlow with the command.
