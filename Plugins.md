@@ -31,8 +31,6 @@ AIFlow introduces three types of Plugin, including scheduler plugin, job plugin 
 * ``blob_manager_plugins`` are designed to upload and download files and resources for an execution of workflow, whose blob storage could be local or remote
    like HDFS, OSS etc.
 
-.. _scheduler-plugin-interface:
-
 Scheduler Plugin Interface
 ---------
 
@@ -194,8 +192,6 @@ In the implementation, all options have been defined as class attributes, but yo
 
 Make sure you configure the user-defined scheduler plugin implementation in ``scheduler.scheduler_class_name`` scheduler configuration of
 ``ai_flow.endpoint.server.server.AIFlowServer``.
-
-.. _scheduler-plugin-example:
 
 Scheduler Plugin Example
 -------
