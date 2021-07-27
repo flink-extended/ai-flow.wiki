@@ -1,35 +1,188 @@
 Plugins
 =======
+While AIFlow works well out of the box, sometimes users may want to integrate AIFlow with their existing environment more closely. For example, an organization may want AIFlow to submit Flink jobs to their internal Flink platform instead of submitting the jobs to YARN or Kubernetes directly. AIFlow plugins is designed to cater to such cases.
 
-AIFlow has a plugin manager built-in that can integrate external features to its core by simply dropping plugin files in the ``ai_flow_plugins`` folder.
+At this point, AIFlow supports the following plugins.
+- **job_plugin**: AIFlow has provided the support for a few commonly used jobs, including shell script, Python script and Apache Flink jobs. However, more likely than not, users may want to add new job types. For example, the jobs are submitted to the internal platform, or some other job engines like TensorFlow or Spark are used. In such cases, one may find the job_plugins handy.
+- **blob_manager_plugin**: AIFlow assumes that there is a storage to upload the workflow code and dependencies for the workflow executions. The support for local file system and Alibaba OSS is provided out of the box. Users can implement a blob_manager_plugin to integrate AIFlow with other storage systems.
+- **scheduler_plugin**: By default, AIFlow uses a modified version of Apache AirFlow which supports event-based scheduling. Although we are not aware of other event-based schedulers at the moment, if users do want to try another scheduler, they can implement a *scheduler_plugin* and let AIFlow use that. 
 
-The python modules in the ``ai_flow_plugins`` folder get imported, and **scheduler_plugins**,  **job_plugins** and **blob_manager_plugins**
-get integrated to AIFlow's main plugin factories and become available for use.
-
-What for?
+Job Plugin Interface
 ---------
 
-AIFlow offers a generic scheduler for scheduling the workflow and job. Different scheduler have different stacks and different needs. Using AIFlow
-plugins can be a way for companies to customize their Scheduler to integrate their ecosystem.
+To create a job plugin you will need to derive the``ai_flow.plugins_interface.job_plugin_interface.JobPluginFactory`` class and
+defines the implementation for the ``ai_flow.translator.translator.JobGenerator`` and ``ai_flow.plugins_interface.job_plugin_interface.JobController``.
+Here's what the class you need to derive looks like:
 
-Plugins can be used as an easy way to write, share and activate new sets of features. There's also a need for a set of more complex applications to interact
-with different engine for various and blob storage.
 
-Examples:
+```
 
-* A set of operations to schedule the workflow and job in the Airflow
-* A set of operations for the engine job like python, Flink, Spark etc.
-* A pair of resource upload/download to the storage including HDFS, OSS etc.
-* ...
+    class JobPluginFactory(object):
 
-AIFlow introduces three types of Plugin, including scheduler plugin, job plugin and blob manager plugin:
+        @abstractmethod
+        def job_type(self) -> Text:
+            """
+            :return: The job type.
+            """
+            pass
 
-* ``scheduler_plugins`` are different integrations with Scheduler like Airflow, Azkaban etc, which perform and schedule the user-defined workflow and job
-    based on the ``ai_flow.plugins_interface.scheduler_interface.Scheduler`` interface.
-* ``job_plugins`` are composed of ``ai_flow.plugins_interface.job_plugin_interface.JobPluginFactory``, that organize the ``ai_flow.translator.translator.JobGenerator``
-   and ``ai_flow.plugins_interface.job_plugin_interface.JobController`` components to generate and control the corresponding job.
-* ``blob_manager_plugins`` are designed to upload and download files and resources for an execution of workflow, whose blob storage could be local or remote
-   like HDFS, OSS etc.
+        @abstractmethod
+        def get_job_generator(self) -> JobGenerator:
+            """
+            :return a JobGenerator which type is same with AbstractJobPluginFactory job_type.
+            """
+            pass
+
+        @abstractmethod
+        def get_job_controller(self) -> JobController:
+            """
+            :return a JobController which type is same with AbstractJobPluginFactory job_type.
+            """
+            pass
+
+     class JobGenerator(ABC):
+        """
+        JobGenerator: Convert AISubGraph(ai_flow.ai_graph.ai_graph.AISubGraph) to Job(ai_flow.workflow.job.Job)
+        """
+
+        @abstractmethod
+        def generate(self, sub_graph: AISubGraph, resource_dir: Text = None) -> Job:
+            """
+            Convert AISubGraph(ai_flow.ai_graph.ai_graph.AISubGraph) to Job(ai_flow.workflow.job.Job)
+            :param sub_graph: An executable Graph composed of AINode and data edges with the same job configuration.
+            :param resource_dir: Store the executable files generated during the generation process.
+            :return: Job(ai_flow.workflow.job.Job)
+            """
+            pass
+
+     class JobController(ABC):
+        """
+        Used for control an executable job to specific platform when it's scheduled to run in workflow scheduler.
+        The controller is able to control the lifecycle of a workflow job. Users can also implement custom job controller
+        with their own job type.
+        """
+
+        @abstractmethod
+        def submit_job(self, job: Job, job_runtime_env: JobRuntimeEnv) -> JobHandle:
+            """
+            Submit an executable job to run.
+            :param job_runtime_env: The job runtime environment. Type: ai_flow.runtime.job_runtime_env.JobRuntimeEnv
+            :param job: A job object that contains the necessary information for an execution.
+            :return job_handle: a job handle that maintain the handler of a job runtime.
+            """
+            pass
+
+        @abstractmethod
+        def stop_job(self, job_handle: JobHandle, job_runtime_env: JobRuntimeEnv):
+            """
+            Stop a ai flow job.
+            :param job_runtime_env: The job runtime environment. Type: ai_flow.runtime.job_runtime_env.JobRuntimeEnv
+            :param job_handle: The job handle that contains the necessary information for an execution.
+            """
+            pass
+
+        @abstractmethod
+        def cleanup_job(self, job_handle: JobHandle, job_runtime_env: JobRuntimeEnv):
+            """
+            Clean up temporary resources created during this execution.
+            :param job_runtime_env: The job runtime environment. Type: ai_flow.runtime.job_runtime_env.JobRuntimeEnv
+            :param job_handle: The job handle that contains the necessary information for an execution.
+            """
+            pass
+
+        @abstractmethod
+        def get_result(self, job_handle: JobHandle, blocking: bool = True) -> object:
+            """
+            Return the job result.
+            :param job_handle: The job handle that contains the necessary information for an execution.
+            :param blocking: blocking is true: Wait for the job to finish and return the result of the job.
+                            blocking is false: If the job is running, return None.
+                                            If the job is finish, return the result of job.
+            """
+            pass
+
+        @abstractmethod
+        def get_job_status(self, job_handle: JobHandle) -> Status:
+            """
+            Return the job status.
+            """
+            pass
+```
+
+You can implement the interfaces of job plugin by inheritance (please refer to the ``ai_flow_plugins.job_plugins.python.python_job_plugin.PythonJobPluginFactory``, ``ai_flow_plugins.job_plugins.python.python_job_plugin.PythonJobGenerator``
+and ``ai_flow_plugins.job_plugins.python.python_job_plugin.PythonJobController``). In the implementation for Python engine, PythonJobGenerator generates the Python modules described by ``ai_flow_plugins.job_plugins.python.python_job_plugin.PythonJob``.
+PythonJobController controls the Python job submission which returns the ``ai_flow_plugins.job_plugins.python.python_job_plugin.PythonJobHandle`` for the information of job and operations to stop and clean the corresponding Python job.
+
+Make sure you specify the job plugin implementation type in ``[job_name].job_type`` workflow configuration and invoke the ``register_job_plugin_factory`` function to register the job plugin defined including the registration of PythonJobGenerator and
+PythonJobController. For the Python job, you could configure the Python job type in ``[job_name].job_type`` workflow configuration as follows:
+
+```
+
+    [job_name]:
+        job_type: python
+
+```
+
+Blob Manager Plugin Interface
+---------
+
+To create a blob manager plugin you will need to derive the``ai_flow.plugins_interface.blob_manager_plugin_interface.BlobManager`` class that
+defines the upload, download and cleanup operation of project resource files. Here's what the class you need to derive looks like:
+
+
+```
+
+    class BlobManager(ABC):
+        """
+        A BlobManager is responsible for uploading and downloading files and resource for an execution of an ai flow project.
+        """
+        def __init__(self, config: Dict):
+            self.config = config
+
+        @abstractmethod
+        def upload_project(self, workflow_snapshot_id: Text, project_path: Text) -> Text:
+            """
+            upload a given project to blob server for remote execution.
+
+            :param workflow_snapshot_id: It is the unique identifier for each workflow generation.
+            :param project_path: the path of this project.
+            :return the uri of the uploaded project file in blob server.
+            """
+            pass
+
+        @abstractmethod
+        def download_project(self, workflow_snapshot_id, remote_path: Text, local_path: Text = None) -> Text:
+            """
+            download the needed resource from remote blob server to local process for remote execution.
+
+            :param workflow_snapshot_id: It is the unique identifier for each workflow generation.
+            :param remote_path: The project package uri.
+            :param local_path: Download file root path.
+            :return Local project path.
+            """
+            pass
+
+        def cleanup_project(self, workflow_snapshot_id, remote_path: Text):
+            """
+            clean up the project files downloaded or created during this execution.
+
+            :param workflow_snapshot_id: It is the unique identifier for each workflow generation.
+            :param remote_path: The project package uri.
+            """
+            pass
+```
+
+You can derive the interface of blog manager plugin by inheritance (please refer to the ``ai_flow_plugins.blob_manager_plugins.oss_blob_manager.OssBlobManager``). In the implementation for OSS storage,
+OssBlobManager is an implementation of BlobManager based on the OSS file system, which contains ``access_key_id``, ``access_key_secret``, ``bucket``, ``local_repository`` configuration items of OSS.
+
+Make sure you configure the blob manager plugin implementation in ``blob.blob_manager_class`` project configuration to specify the blob manager class and additional configurations. For the Local blob manager,
+you could configure the ``ai_flow_plugins.blob_manager_plugins.local_blob_manager.LocalBlobManager`` in ``blob.blob_manager_class`` project configuration as follows:
+
+```
+
+    blob:
+        blob_manager_class: ai_flow_plugins.blob_manager_plugins.local_blob_manager.LocalBlobManager
+```
 
 Scheduler Plugin Interface
 ---------
@@ -520,181 +673,4 @@ In the above example, you could configure the Airflow scheduler in ``scheduler.s
             airflow_deploy_path: /root/airflow/dag
             notification_service_uri: localhost:50052
 
-```
-
-Job Plugin Interface
----------
-
-To create a job plugin you will need to derive the``ai_flow.plugins_interface.job_plugin_interface.JobPluginFactory`` class and
-defines the implementation for the ``ai_flow.translator.translator.JobGenerator`` and ``ai_flow.plugins_interface.job_plugin_interface.JobController``.
-Here's what the class you need to derive looks like:
-
-
-```
-
-    class JobPluginFactory(object):
-
-        @abstractmethod
-        def job_type(self) -> Text:
-            """
-            :return: The job type.
-            """
-            pass
-
-        @abstractmethod
-        def get_job_generator(self) -> JobGenerator:
-            """
-            :return a JobGenerator which type is same with AbstractJobPluginFactory job_type.
-            """
-            pass
-
-        @abstractmethod
-        def get_job_controller(self) -> JobController:
-            """
-            :return a JobController which type is same with AbstractJobPluginFactory job_type.
-            """
-            pass
-
-     class JobGenerator(ABC):
-        """
-        JobGenerator: Convert AISubGraph(ai_flow.ai_graph.ai_graph.AISubGraph) to Job(ai_flow.workflow.job.Job)
-        """
-
-        @abstractmethod
-        def generate(self, sub_graph: AISubGraph, resource_dir: Text = None) -> Job:
-            """
-            Convert AISubGraph(ai_flow.ai_graph.ai_graph.AISubGraph) to Job(ai_flow.workflow.job.Job)
-            :param sub_graph: An executable Graph composed of AINode and data edges with the same job configuration.
-            :param resource_dir: Store the executable files generated during the generation process.
-            :return: Job(ai_flow.workflow.job.Job)
-            """
-            pass
-
-     class JobController(ABC):
-        """
-        Used for control an executable job to specific platform when it's scheduled to run in workflow scheduler.
-        The controller is able to control the lifecycle of a workflow job. Users can also implement custom job controller
-        with their own job type.
-        """
-
-        @abstractmethod
-        def submit_job(self, job: Job, job_runtime_env: JobRuntimeEnv) -> JobHandle:
-            """
-            Submit an executable job to run.
-            :param job_runtime_env: The job runtime environment. Type: ai_flow.runtime.job_runtime_env.JobRuntimeEnv
-            :param job: A job object that contains the necessary information for an execution.
-            :return job_handle: a job handle that maintain the handler of a job runtime.
-            """
-            pass
-
-        @abstractmethod
-        def stop_job(self, job_handle: JobHandle, job_runtime_env: JobRuntimeEnv):
-            """
-            Stop a ai flow job.
-            :param job_runtime_env: The job runtime environment. Type: ai_flow.runtime.job_runtime_env.JobRuntimeEnv
-            :param job_handle: The job handle that contains the necessary information for an execution.
-            """
-            pass
-
-        @abstractmethod
-        def cleanup_job(self, job_handle: JobHandle, job_runtime_env: JobRuntimeEnv):
-            """
-            Clean up temporary resources created during this execution.
-            :param job_runtime_env: The job runtime environment. Type: ai_flow.runtime.job_runtime_env.JobRuntimeEnv
-            :param job_handle: The job handle that contains the necessary information for an execution.
-            """
-            pass
-
-        @abstractmethod
-        def get_result(self, job_handle: JobHandle, blocking: bool = True) -> object:
-            """
-            Return the job result.
-            :param job_handle: The job handle that contains the necessary information for an execution.
-            :param blocking: blocking is true: Wait for the job to finish and return the result of the job.
-                            blocking is false: If the job is running, return None.
-                                            If the job is finish, return the result of job.
-            """
-            pass
-
-        @abstractmethod
-        def get_job_status(self, job_handle: JobHandle) -> Status:
-            """
-            Return the job status.
-            """
-            pass
-```
-
-You can implement the interfaces of job plugin by inheritance (please refer to the ``ai_flow_plugins.job_plugins.python.python_job_plugin.PythonJobPluginFactory``, ``ai_flow_plugins.job_plugins.python.python_job_plugin.PythonJobGenerator``
-and ``ai_flow_plugins.job_plugins.python.python_job_plugin.PythonJobController``). In the implementation for Python engine, PythonJobGenerator generates the Python modules described by ``ai_flow_plugins.job_plugins.python.python_job_plugin.PythonJob``.
-PythonJobController controls the Python job submission which returns the ``ai_flow_plugins.job_plugins.python.python_job_plugin.PythonJobHandle`` for the information of job and operations to stop and clean the corresponding Python job.
-
-Make sure you specify the job plugin implementation type in ``[job_name].job_type`` workflow configuration and invoke the ``register_job_plugin_factory`` function to register the job plugin defined including the registration of PythonJobGenerator and
-PythonJobController. For the Python job, you could configure the Python job type in ``[job_name].job_type`` workflow configuration as follows:
-
-```
-
-    [job_name]:
-        job_type: python
-
-```
-
-Blob Manager Plugin Interface
----------
-
-To create a blob manager plugin you will need to derive the``ai_flow.plugins_interface.blob_manager_plugin_interface.BlobManager`` class that
-defines the upload, download and cleanup operation of project resource files. Here's what the class you need to derive looks like:
-
-
-```
-
-    class BlobManager(ABC):
-        """
-        A BlobManager is responsible for uploading and downloading files and resource for an execution of an ai flow project.
-        """
-        def __init__(self, config: Dict):
-            self.config = config
-
-        @abstractmethod
-        def upload_project(self, workflow_snapshot_id: Text, project_path: Text) -> Text:
-            """
-            upload a given project to blob server for remote execution.
-
-            :param workflow_snapshot_id: It is the unique identifier for each workflow generation.
-            :param project_path: the path of this project.
-            :return the uri of the uploaded project file in blob server.
-            """
-            pass
-
-        @abstractmethod
-        def download_project(self, workflow_snapshot_id, remote_path: Text, local_path: Text = None) -> Text:
-            """
-            download the needed resource from remote blob server to local process for remote execution.
-
-            :param workflow_snapshot_id: It is the unique identifier for each workflow generation.
-            :param remote_path: The project package uri.
-            :param local_path: Download file root path.
-            :return Local project path.
-            """
-            pass
-
-        def cleanup_project(self, workflow_snapshot_id, remote_path: Text):
-            """
-            clean up the project files downloaded or created during this execution.
-
-            :param workflow_snapshot_id: It is the unique identifier for each workflow generation.
-            :param remote_path: The project package uri.
-            """
-            pass
-```
-
-You can derive the interface of blog manager plugin by inheritance (please refer to the ``ai_flow_plugins.blob_manager_plugins.oss_blob_manager.OssBlobManager``). In the implementation for OSS storage,
-OssBlobManager is an implementation of BlobManager based on the OSS file system, which contains ``access_key_id``, ``access_key_secret``, ``bucket``, ``local_repository`` configuration items of OSS.
-
-Make sure you configure the blob manager plugin implementation in ``blob.blob_manager_class`` project configuration to specify the blob manager class and additional configurations. For the Local blob manager,
-you could configure the ``ai_flow_plugins.blob_manager_plugins.local_blob_manager.LocalBlobManager`` in ``blob.blob_manager_class`` project configuration as follows:
-
-```
-
-    blob:
-        blob_manager_class: ai_flow_plugins.blob_manager_plugins.local_blob_manager.LocalBlobManager
 ```
