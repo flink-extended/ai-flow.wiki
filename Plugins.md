@@ -7,13 +7,18 @@ At this point, AIFlow supports the following plugins.
 - **blob_manager_plugin**: AIFlow assumes that there is a storage to upload the workflow code and dependencies for the workflow executions. The support for local file system and Alibaba OSS is provided out of the box. Users can implement a blob_manager_plugin to integrate AIFlow with other storage systems.
 - **scheduler_plugin**: By default, AIFlow uses a modified version of Apache AirFlow which supports event-based scheduling. Although we are not aware of other event-based schedulers at the moment, if users do want to try another scheduler, they can implement a *scheduler_plugin* and let AIFlow use that. 
 
+We encourage users and developers to share their plugin implementations with each other so people don't have to implement the same plugins repeatedly.
+
 Job Plugin Interface
 ---------
 
-To create a job plugin you will need to derive the``ai_flow.plugins_interface.job_plugin_interface.JobPluginFactory`` class and
-defines the implementation for the ``ai_flow.translator.translator.JobGenerator`` and ``ai_flow.plugins_interface.job_plugin_interface.JobController``.
-Here's what the class you need to derive looks like:
+To create a job plugin you will need to implement the following classes:
+1. A subclass of ``ai_flow.workflow.job.Job`` to encapsulates the necessary information to run the job.
+2. A subclass of ``ai_flow.translator.translator.JobGenerator`` to translates a AI Subgraph to a `Job` defined in 1.
+3. A subclass of ``ai_flow.plugins_interface.job_plugin_interface.JobController`` to manipulate the `Job` generated in 2.
+4. A subclass of ``ai_flow.plugins_interface.job_plugin_interface.JobPluginFactory`` to let AIFlow discover and use the plugin.
 
+Here's what the class you need to derive looks like:
 
 ```
 
