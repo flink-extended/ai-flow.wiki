@@ -50,7 +50,7 @@ Please refer to the [API Documentation](https://flink-ai-flow.readthedocs.io/en/
 
 ### Design
 
-If you are interested in design principle of Flink AI Flow, please see the [Design Documentation]() for more 
+If you are interested in design principle of Flink AI Flow, please see the [Design Documentation](https://github.com/alibaba/flink-ai-extended/wiki/FlinkAIFlowDesign) for more 
 details.
 
 ### Examples
