@@ -56,7 +56,7 @@ details.
 ### Examples
 
 You can refer to some examples of Flink AI Flow to have a better understanding of how to write a workflow.
-Please see the [Simple Examples](https://github.com/alibaba/flink-ai-extended/tree/master/flink-ai-flow/examples/).
+Please see the [Examples](https://github.com/alibaba/flink-ai-extended/tree/master/flink-ai-flow/examples/) directory.
 
 
 ## Reporting bugs
