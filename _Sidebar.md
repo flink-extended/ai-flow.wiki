@@ -1,7 +1,13 @@
 ### Contents
 
 * [[Home | https://github.com/alibaba/flink-ai-extended/wiki]]
+
+#### User Guide
+* [[Installation | Install-AIFlow]]
 * [[Quick Start | https://github.com/alibaba/flink-ai-extended/blob/master/flink-ai-flow/QUICKSTART.md]]
 * [[Tutorial| Tutorial]]
-* [[Deployment| Deployment]]
+* [[Deployment| AIFlow-Deployment]]
+
+#### Developer Guide
 * [[Design Doc| FlinkAIFlowDesign]]
+* [[AI Flow Plugin Development | Plugins]]
