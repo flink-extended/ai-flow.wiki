@@ -46,7 +46,7 @@ You can use Flink AI Flow according to the guidelines of [Quick Start](https://g
 
 ### API
 
-Please refer to the [API Documentation](https://flink-ai-flow.readthedocs.io/en/latest/) to find the API supported by Flink AI Flow.
+Please refer to the [API Documentation](https://flink-ai-flow-doc.readthedocs.io/en/latest/) to find the API supported by Flink AI Flow.
 
 ### Design
 
