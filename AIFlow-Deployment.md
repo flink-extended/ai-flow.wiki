@@ -6,11 +6,7 @@ The image below shows the components of an AIFlow deployment. AIFlow Server is t
 [[/images/AIFlow-Deploy-Overview.png|AIFlow Deployment Overview]]
 
 # Install AIFlow
-Before we start deploying the components, you need to install the AIFlow with the command.
-```
-pip install aiflow
-```
-or you can install the aiflow from the source code.
+Before we start deploying the components, you need to install the AIFlow. Please refer to [[Install AIFlow|Install AIFlow]] for the installation guide.
 
 # Database setup
 Before we start deploying AIFlow, let's create the database we are going to use. In this guide, we will create one database for each component. You can create the database with the following command:
@@ -128,7 +124,7 @@ db_uri: mysql://username:password@database/table
 # type of database backend in master, can be SQL_LITE, MYSQL, MONGODB
 db_type: MYSQL
 
-# High avaliability is disable by default
+# High availability is disabled by default
 #enable_ha: false
 # 
 #ha_ttl_ms: 10000
@@ -163,7 +159,7 @@ scheduler:
 Note:
 - You need to specify the database connection string
 - We start the notification service in the previous section so we set start_default_notification to false. And the notification_uri must match the notification service we started.
-- airflow_deploy_path in scheduler config must match the airflow_deploy_path when we start the airflow event based scheduler.
+- airflow_deploy_path in scheduler config must match the airflow_deploy_path when we start the airflow event-based scheduler.
 
 ## Start the aiflow server
 You can start the aiflow server with the following command.
