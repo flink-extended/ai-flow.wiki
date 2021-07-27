@@ -12,6 +12,8 @@ We encourage users and developers to share their plugin implementations with eac
 Implement the plugins
 ---------
 ## Job Plugin
+
+### Implement a job plugin
 Before we explain how to implement a job plugin, it is helpful to understand how AIFlow takes the user processing logic, compiles them into executable jobs and schedules the jobs to run.
 
 As explained in the [overall design](https://github.com/alibaba/flink-ai-extended/wiki/FlinkAIFlowDesign), users of AIFlow describe each job in a `with` block which defines the job name and corresponding `JobConfig`. Inside each `with` block, users can define the logic of the job by connecting several `AINode` with `DataEdge`, where each `AINode` has a processor hosting the processing logic. All the connected `AINode`s within the `with` block compose an `AISubGraph`. Therefore, each `Job` in AIFlow is associated with a `JobConfig` and an `AISubGraph`. 
@@ -29,8 +31,23 @@ The implementation of Python job plugin and Flink job plugin might be good examp
 In the implementation for Python engine, [PythonJobGenerator](https://github.com/alibaba/flink-ai-extended/blob/f83b5d661240c45c767002767c0cbddc847fff81/flink-ai-flow/ai_flow_plugins/job_plugins/python/python_job_plugin.py#L59) generates the Python modules described by [PythonJob](https://github.com/alibaba/flink-ai-extended/blob/f83b5d661240c45c767002767c0cbddc847fff81/flink-ai-flow/ai_flow_plugins/job_plugins/python/python_job_plugin.py#L39).
 The [PythonJobController](https://github.com/alibaba/flink-ai-extended/blob/f83b5d661240c45c767002767c0cbddc847fff81/flink-ai-flow/ai_flow_plugins/job_plugins/python/python_job_plugin.py#L71) controls the Python job submission which returns the [PythonJobHandle](https://github.com/alibaba/flink-ai-extended/blob/f83b5d661240c45c767002767c0cbddc847fff81/flink-ai-flow/ai_flow_plugins/job_plugins/python/python_job_plugin.py#L50) which again can be passed to the PythonJobController to stop and clean the corresponding Python job.
 
-Make sure you specify the job plugin implementation type in ``[job_name].job_type`` workflow configuration and invoke the ``register_job_plugin_factory`` function to register the job plugin defined including the registration of PythonJobGenerator and
-PythonJobController. For the Python job, you could configure the Python job type in ``[job_name].job_type`` workflow configuration as follows:
+### Register a job plugin
+The job plugins can only be used after they are registered. To register a job plugin, make sure that:
+1. Your plugins are put into Python modules and are in the Python path of both the client and the server. 
+2. The __init__.py of your Python module should register the `JobPluginFactory` by doing something like following:
+```
+from ai_flow.plugin_interface import register_job_plugin_factory
+from ai_flow_plugins.job_plugins.python.python_job_plugin import PythonJobPluginFactory
+# Expose public APIs for the Python job plugin.
+from ai_flow_plugins.job_plugins.python.python_processor import PythonProcessor
+from ai_flow_plugins.job_plugins.python.python_job_config import PythonJobConfig
+
+# Register the PythonJobPlugin to AIFlow.
+register_job_plugin_factory(PythonJobPluginFactory())
+```
+
+### Define a job using the job plugin
+After a job plugin is registered, users can specify the job_type in the corresponding job configuration to let AIFlow know which job plugin should be used to run the job. For example, to define the job with job name "foo" as a Python job, one can put the following configurations in the workflow configuration yaml file.
 
 ```
 
@@ -82,6 +99,5 @@ In the above example, you could configure the Airflow scheduler in ``scheduler.s
             notification_service_uri: localhost:50052
 
 ```
-## Register the Plugins
 
 
