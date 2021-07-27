@@ -1,5 +1,4 @@
 
-
 # Tutorial
 
 This tutorial will show you how to write a workflow using AI Flow and walk you through some fundamental AI Flow concepts, objects, and their usage.
@@ -102,10 +101,10 @@ validate:
 predict:
   job_type: flink
   properties:
-    run_mode: local
-#    flink_run_args: # The flink run command args(-pym etc.) for 'cluster' run mode. It's type is List.
-#      - -pyexec # the executable python path for the submission of the Flink client.
-#      - /path/to/bin/python
+    run_mode: cluster
+    flink_run_args: #The flink run command args(-pym, -pyexec etc.). It's type is List.
+      - -pyexec
+      - /path/to/bin/python # path to your python3.7 executable path
 ```
 In the workflow yaml, we define the properties of each job. 
 
@@ -183,6 +182,7 @@ On the other hand, `read_dataset()` and `train()` are of another type. We call t
 In Flink AI Flow, `Channel` represents the output of AINodes. More vividly, `Channel` is one end of the `DataEdge`. The following picture shows the relation among `AINodes`, `DataEdges` and `Channels`:
 
 [[/images/tutorial/channels.png | channels]]
+
 
 In the example, AINode N0 has 3 outputs(i.e., 3 channels whose source node is N0). We can make N1 accepts the c0 and c1 channels and N2 accepts c1 and c2 channels. Accordingly, there are 4 DataEdges in all. With such design, we can manipulate the data dependencies more flexibly and reuse the data easier.
 
@@ -342,21 +342,18 @@ class Predictor(flink.FlinkPythonProcessor):
         model_path = model_meta.model_path
         clf = load(model_path)
 
-        # Define the python udf
-
         class Predict(ScalarFunction):
             def eval(self, sl, sw, pl, pw):
                 records = [[sl, sw, pl, pw]]
                 df = pd.DataFrame.from_records(records, columns=['sl', 'sw', 'pl', 'pw'])
                 return clf.predict(df)[0]
 
-        # Register the udf in flink table env, so we can call it later in SQL statement
         execution_context.table_env.register_function('mypred',
                                                       udf(f=Predict(),
                                                           input_types=[DataTypes.FLOAT(), DataTypes.FLOAT(),
                                                                        DataTypes.FLOAT(), DataTypes.FLOAT()],
                                                           result_type=DataTypes.FLOAT()))
-        return [input_list[0].select("mypred(sl,sw,pl,pw)")]        return [input_list[0].select("mypred(sl,sw,pl,pw)")]
+        return [input_list[0].select("mypred(sl,sw,pl,pw)")]
 ```
 
 It is written in Pyflink for convenience but Flink Java Processor is also supported. And to run flink job without bugs, please make sure the properties for running a flink job is set properly in `tutorial_workflow.yaml` according to your local environment. 
@@ -386,6 +383,4 @@ If you find any job fails, you can go to check logs under directory like `exampl
 
 ## Conclusion
 Congratulations! You have been equipped with necessary knowledge to write your own workflow. For further reading, you can check our design doc, [API doc](https://flink-ai-flow.readthedocs.io/en/latest/index.html) and [examples](https://github.com/alibaba/flink-ai-extended/tree/master/flink-ai-flow/examples). 
-
-
 
