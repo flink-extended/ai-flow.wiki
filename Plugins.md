@@ -50,10 +50,10 @@ register_job_plugin_factory(PythonJobPluginFactory())
 After a job plugin is registered, users can specify the job_type in the corresponding job configuration to let AIFlow know which job plugin should be used to run the job. For example, to define the job with job name "foo" as a Python job, one can put the following configurations in the workflow configuration yaml file.
 
 ```
-
+    ...
     [job_name]:
         job_type: python
-
+    ...
 ```
 
 ## Blob Manager Plugin
