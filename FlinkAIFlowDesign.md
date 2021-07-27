@@ -9,7 +9,7 @@ model training, model evaluation, model serving, model inference, metric monitor
  
 The following figure shows the components of Flink AI Flow:
 
-![](https://raw.githubusercontent.com/wiki/alibaba/flink-ai-extended/images/flink-ai-flow/design/architecture.jpg)
+[[images/flink-ai-flow/design/architecture.jpg]]
 
 Flink AI Flow consists of four parts: SDK, Meta Service, Notification Service and Scheduler Service.
 
@@ -53,7 +53,7 @@ Flink AI Flow consists of four parts: SDK, Meta Service, Notification Service an
 
 The figure below shows the principle of Flink AI Flow:
 
-![](https://raw.githubusercontent.com/wiki/alibaba/flink-ai-extended/images/flink-ai-flow/design/principle.jpg)
+[[images/flink-ai-flow/design/principle.jpg]]
 
 1. AI Graph represents the user-defined Flink AI Flow program.
 2. Translates AI Graph to a Workflow that can be managed by Scheduler Service.
@@ -88,7 +88,7 @@ Flink AI Flow API mainly includes 4 categories:
 
 AI Graph: As shown in the figure below, it consists of AI Node, Data Edge and Control Edge . 
 
-![](https://raw.githubusercontent.com/wiki/alibaba/flink-ai-extended/images/flink-ai-flow/design/ai_graph.jpg)
+[[images/flink-ai-flow/design/ai_graph.jpg]]
 
 1. AI Node: It defines a type of machine learning logical operation, such as transformation, training etc.
    A Job Config is associated with a group of AI Nodes, and the AI Nodes in a group can only be connected by the DataEdges.
@@ -104,7 +104,7 @@ Workflow defines a set of execution rules for Jobs.
 
 Jobs and Control Edges make up a Workflow.
 
-![](https://raw.githubusercontent.com/wiki/alibaba/flink-ai-extended/images/flink-ai-flow/design/workflow.jpg)
+[[images/flink-ai-flow/design/workflow.jpg]]
 
 1. Job：It is the unit that the scheduler can run.
 2. Control edge: It represents the condition under which a job action should be triggered. 
@@ -114,7 +114,7 @@ Jobs and Control Edges make up a Workflow.
 
 Translator: It converts the AI Graph into the Workflow that the scheduler can execute.
 
-![](https://raw.githubusercontent.com/wiki/alibaba/flink-ai-extended/images/flink-ai-flow/design/translator.jpg)
+[[images/flink-ai-flow/design/translator.jpg]]
 
 The working steps of the translator are as follows:
 1. A group of AI Nodes with the same job config are combined into an AISubGraph.
@@ -127,7 +127,7 @@ Meta Service: Provides the CRUD(Create, Read, Update and Delete) service of meta
 
 The services provided are shown in the figure below:
 
-![](https://raw.githubusercontent.com/wiki/alibaba/flink-ai-extended/images/flink-ai-flow/design/meta.jpg)
+[[images/flink-ai-flow/design/meta.jpg]]
 
 1. Dataset: It provides dataset meta-information services, including data address, data format and other information.
    Users can define the program for reading and writing data according to it.
@@ -168,7 +168,7 @@ The functions of the Notification Service in the Flink AI Flow system are as fol
 
 The figure below shows its working steps:
 
-![](https://raw.githubusercontent.com/wiki/alibaba/flink-ai-extended/images/flink-ai-flow/design/notification.jpg)
+[[images/flink-ai-flow/design/notification.jpg]]
 
 1. A consumer listens the event which the key field equals 'Model'.
 2. A producer sends the event to the Notification Service.
@@ -184,7 +184,7 @@ The scheduler for Scheduler Service docking must support event-based scheduling.
 
 The following figure shows the principle of Scheduler Service:
 
-![](https://raw.githubusercontent.com/wiki/alibaba/flink-ai-extended/images/flink-ai-flow/design/scheduler_service.jpg)
+[[images/flink-ai-flow/design/scheduler_service.jpg]]
 
 1. The user submits Workflow to the Scheduler Service.
 2. The Scheduler Service forwards user requests to the scheduler based on event scheduling.
