@@ -9,5 +9,5 @@
 * [[Deployment| AIFlow-Deployment]]
 
 #### Developer Guide
-* [[Design Doc| FlinkAIFlowDesign]]
+* [[Overall Design| FlinkAIFlowDesign]]
 * [[AI Flow Plugin Development | Plugins]]
