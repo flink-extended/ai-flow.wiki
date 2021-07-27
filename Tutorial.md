@@ -363,7 +363,7 @@ It is written in Pyflink for convenience but Flink Java Processor is also suppor
 Note, if you use some special dependencies and choose to submit the workflow to a remote environment for execution, you should put your dependencies in the `tutorial_workflow/dependencies` folder and refer them properly. That's because Flink AI Flow will upload the whole project directory to remote for execution and users need to make sure in the remote env, the python processors can run correctly.
 
 ## Run the whole workflow
-Now we have finished the introduction of how to write a workflow. For the whole codes, please go to check `flink-ai-extended/flink-ai-flow/examples/tutorial_project` directory. After configuring the yaml file according to your own environment, it is time to run the workflow. 
+Now we have finished the introduction of how to write a workflow. For the whole codes, please go to check [tutorial_project](https://github.com/alibaba/flink-ai-extended/tree/master/flink-ai-flow/examples/tutorial_project) directory. After configuring the yaml file according to your own environment, it is time to run the workflow. 
 
 Before running, please make sure you have installed Flink AI Flow and started AIFlowServer, notification service and scheduler correctly according to the QuickStart document.
 
