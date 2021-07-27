@@ -9,7 +9,7 @@ model training, model evaluation, model serving, model inference, metric monitor
  
 The following figure shows the components of Flink AI Flow:
 
-![](https://raw.githubusercontent.com/wiki/alibaba/flink-ai-extended/flink-ai-flow/design_images/architecture.jpg)
+![](https://raw.githubusercontent.com/wiki/alibaba/flink-ai-extended/images/flink-ai-flow/design/architecture.jpg)
 
 Flink AI Flow consists of four parts: SDK, Meta Service, Notification Service and Scheduler Service.
 
@@ -53,7 +53,7 @@ Flink AI Flow consists of four parts: SDK, Meta Service, Notification Service an
 
 The figure below shows the principle of Flink AI Flow:
 
-![](https://raw.githubusercontent.com/wiki/alibaba/flink-ai-extended/flink-ai-flow/design_images/principle.jpg)
+![](https://raw.githubusercontent.com/wiki/alibaba/flink-ai-extended/images/flink-ai-flow/design/principle.jpg)
 
 1. AI Graph represents the user-defined Flink AI Flow program.
 2. Translates AI Graph to a Workflow that can be managed by Scheduler Service.
