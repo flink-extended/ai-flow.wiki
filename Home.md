@@ -15,7 +15,7 @@ real-time machine learning systems as well as other real-time workflows in gener
 ## Features
 You can use Flink AI Flow to do the following:
 
-![](doc/images/functions.png)
+[[/images/functions.png]]
 
 1. Define the machine learning workflow including batch/stream jobs.
 
@@ -75,4 +75,4 @@ The number of the DingTalk group is `35876083`.
 
 You can also join the group by scanning the QR code below:
 
-![](flink-ai-flow/doc/images/dingtalk_qr_code.png)
+[[images/dingtalk_qr_code.png]]
