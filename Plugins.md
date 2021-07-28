@@ -57,6 +57,9 @@ After a job plugin is registered, users can specify the job_type in the correspo
 ```
 
 ## Blob Manager Plugin
+When execute a workflow, AIFlow will upload the corresponding code, dependencies and resources to a shared storage. AIFlow does that for two purposes:
+1. Make distribution of the artifacts easier in a distributed environment.
+2. Take a snapshot of the code for each execution, so that users can easily see what is the workflow that is running even after something is changed.
 
 To create a blob manager plugin you will need to derive the``ai_flow.plugins_interface.blob_manager_plugin_interface.BlobManager`` class that
 defines the upload, download and cleanup operation of project resource files. Here's what the class you need to derive looks like:
