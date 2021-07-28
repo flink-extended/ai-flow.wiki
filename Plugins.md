@@ -57,16 +57,20 @@ After a job plugin is registered, users can specify the job_type in the correspo
 ```
 
 ## Blob Manager Plugin
-When execute a workflow, AIFlow will upload the corresponding code, dependencies and resources to a shared storage. AIFlow does that for two purposes:
-1. Make distribution of the artifacts easier in a distributed environment.
+When executing a workflow, AIFlow will upload the corresponding artifacts(code, dependencies and resources) to a shared storage. AIFlow does that for two purposes:
+1. Make the distribution of the artifacts easier and more scalable in a distributed environment.
 2. Take a snapshot of the code for each execution, so that users can easily see what is the workflow that is running even after something is changed.
 
-To create a blob manager plugin you will need to derive the``ai_flow.plugins_interface.blob_manager_plugin_interface.BlobManager`` class that
-defines the upload, download and cleanup operation of project resource files. Here's what the class you need to derive looks like:
+AIFlow relies on a blob manager to upload and download the artifacts. The blob manager is a pluggable component and currently AIFlow provides implementations based on local file system and Alibaba OSS out of the box.
 
-You can derive the interface of blog manager plugin by inheritance (please refer to the ``ai_flow_plugins.blob_manager_plugins.oss_blob_manager.OssBlobManager``). In the implementation for OSS storage,
-OssBlobManager is an implementation of BlobManager based on the OSS file system, which contains ``access_key_id``, ``access_key_secret``, ``bucket``, ``local_repository`` configuration items of OSS.
+### Implement a blob manager plugin
+To create a blob manager plugin, one needs to implement the following classes: 
+1. A subclass of ``ai_flow.plugin_interface.blob_manager_interface.BlobManager`` to upload and download artifacts.
+2. A subclass of ``ai_flow.plugin_interface.blob_manager_interface.BlobManagerFactory`` to let AIFlow discover and use the plugin.
 
+The [OssBlobManager](https://github.com/alibaba/flink-ai-extended/blob/master/flink-ai-flow/ai_flow_plugins/blob_manager_plugins/oss_blob_manager.py) is a good example for the other implementations.
+
+### Register a blob manager plugin
 Make sure you configure the blob manager plugin implementation in ``blob.blob_manager_class`` project configuration to specify the blob manager class and additional configurations. For the Local blob manager,
 you could configure the ``ai_flow_plugins.blob_manager_plugins.local_blob_manager.LocalBlobManager`` in ``blob.blob_manager_class`` project configuration as follows:
 
