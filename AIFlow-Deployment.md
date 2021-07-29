@@ -148,7 +148,7 @@ notification_uri: localhost:50052
 
 # scheduler config
 scheduler:
-  scheduler_class_name: ai_flow_plugins.scheduler_plugins.airflow.airflow_scheduler.AirFlowScheduler
+  scheduler_class: ai_flow_plugins.scheduler_plugins.airflow.airflow_scheduler.AirFlowScheduler
   scheduler_config:
     # AirFlow dag file deployment directory, i.e., where the airflow dag will be.
     airflow_deploy_path: /airflow_deploy
