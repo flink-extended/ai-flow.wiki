@@ -61,7 +61,7 @@ Running the following script will create an airflow.cfg at the $AIRFLOW_HOME dir
 ```
 cd ${AIRFLOW_HOME}
 
-airflow db init
+airflow config list
 mv airflow.cfg airflow.cfg.tmpl
 awk "{gsub(\"sql_alchemy_conn = sqlite:///${AIRFLOW_HOME}/airflow.db\", \"sql_alchemy_conn = ${MYSQL_CONN}\"); \
     gsub(\"load_examples = True\", \"load_examples = False\"); \
@@ -78,7 +78,7 @@ awk "{gsub(\"sql_alchemy_conn = sqlite:///${AIRFLOW_HOME}/airflow.db\", \"sql_al
 
 3. Prepare database
 ```
-airflow db reset -y
+airflow db init
 ```
 
 4. Create Admin user
