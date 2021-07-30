@@ -1,27 +1,5 @@
 This document aims at introducing different kinds of configuration in Flink AI Flow.
 
-Table of Contents
-=================
-
-   * [AI Flow Server Config](#ai-flow-server-config)
-      * [Basic Server Config](#basic-server-config)
-      * [Service Config](#service-config)
-      * [Experimental Config](#experimental-config)
-         * [High Availability](#high-availability)
-      * [Scheduler Config](#scheduler-config)
-         * [Airflow](#airflow)
-   * [AI Flow Project Config](#ai-flow-project-config)
-      * [Basic Config](#basic-config)
-      * [Blob Manager Config](#blob-manager-config)
-         * [Local](#local)
-         * [HDFS](#hdfs)
-         * [OSS](#oss)
-   * [AI Flow Workflow Config](#ai-flow-workflow-config)
-      * [Job Config](#job-config)
-         * [General Config](#general-config)
-         * [Python](#python)
-         * [Flink](#flink)
-         * [Bash](#bash)
 
 
 
@@ -102,7 +80,7 @@ scheduler:
 ```
 
 ## AI Flow Project Config
-For an AI Flow project, we 
+For an AI Flow project, we need to set some basic configs and besides, we must set `blob` config to tell AI Flow where the workflow should be executed.
 
 ### Basic Config
 ```yaml
@@ -132,6 +110,7 @@ blob:
 
 #### OSS
 ```yaml
+blob:
   blob_manager_class: ai_flow_plugins.blob_manager_plugins.oss_blob_manager.OssBlobManager
   blob_manager_config:
     access_key_id:
@@ -146,19 +125,50 @@ blob:
 Workflow config is made up of job configs.
 
 ### Job Config
-Flink AI Flow currently supports bash, python and flink jobs.
+AI Flow currently supports bash, python and flink jobs.
 
 #### General Config
+Any job in AI Flow contains following configs:
 ```yaml
 job_name:
-job_type: 
-periodic_config:
-properties:
+  job_type: 
+  periodic_config:
+  properties:
 ```
+Note, the job config is started with the job name(e.g. `train_job`). And under the job name, we can set the type of the job, the properties of the job and the periodic scheduling pattern.
 
-#### Python
+#### Periodic Config
+Support two types of periodic configs are supported:
+1. cron config
+pattern:
 ```yaml
-job_name:
+periodic_config:
+  start_date: '2020,1,1,1,1,1,'
+  cron: '* * * * * * *'
+```
+start_date_expression:
+`year:int,month:int,day:int,hour:int,minute:int,second:int,Option[tzinfo: str]`
+
+cron_expression:
+`seconds minutes hours days months weeks years`
+
+2. interval config 
+pattern:
+```yaml
+periodic_config:
+  start_date: '2020,1,1,1,1,1,'
+  interval: '0,0,0,60' 
+```
+start_date_expression:
+`year:int,month:int,day:int,hour:int,minute:int,second:int,Option[tzinfo: str]`
+
+interval_expression:
+`days:int,hours:int,minutes:int,seconds:int`
+
+
+#### Python Job Config
+```yaml
+python_job_name:
   job_type: python
   properties:
     python_executable_path: /usr/bin/python3
@@ -166,9 +176,10 @@ job_name:
       a: a
       b: b
 ```
-#### Flink
+#### Flink Job Config
+
 ```yaml
-job_name:
+flink_job_name:
   job_type: flink
   properties:
     run_mode: local or cluster (default local)
@@ -182,9 +193,9 @@ job_name:
       - /tmp/savepoint
 
 ```
-#### Bash
+#### Bash Job Config
 ```yaml
-job_name:
+bash_job_name:
   job_type: bash
   properties:
     env:
