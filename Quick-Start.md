@@ -48,7 +48,7 @@ You can install ai-flow from source code with following commands:
 
 ```shell
 cd flink-ai-extended
-sh flink-ai-flow/bin/install_aiflow.sh
+sh flink-ai-flow/install_aiflow.sh
 ```
 Some shell scripts like `start-all-aiflow-service.sh` will be installed with upon commands.
 You could run with `which start-all-aiflow-service.sh` to check if the scripts are installed successfully. 
