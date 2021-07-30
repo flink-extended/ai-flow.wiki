@@ -1,6 +1,10 @@
 This document aims at introducing different kinds of configuration in Flink AI Flow.
 
 
+
+
+
+
 ## AI Flow Server Config
 The configs of `AIFlowServer()` locate in the `aiflow_server.yaml` in $AIFLOW_HOME/airflow_deploy or `~/aiflow/` directory.
 If users want to modify default values of configs, they should update the `aiflow_server.yaml` file and restart the server.
@@ -65,8 +69,8 @@ HA is currently an experimental feature of Flink AI Flow. To use this feature, u
 #ha_ttl_ms: 10000
 ```
 
-## Scheduler Config
-### Airflow
+### Scheduler Config
+#### Airflow
 Airflow is our default scheduler and it needs following configs:
 ```yaml
 scheduler:
@@ -87,14 +91,14 @@ server_port: 50051
 notification_uri: localhost:50051
 ```
 
-## Blob Manager Config
-### Local
+### Blob Manager Config
+#### Local
 ```yaml
 blob:
   blob_manager_class: ai_flow_plugins.blob_manager_plugins.local_blob_manager.LocalBlobManager
 ```
 
-### HDFS
+#### HDFS
 ```yaml
 blob:
   blob_manager_class: ai_flow_plugins.blob_manager_plugins.hdfs_blob_manager.HDFSBlobManager,
@@ -105,7 +109,8 @@ blob:
     repo_name: 
 ```
 
-### OSS
+#### OSS
+```yaml
   blob_manager_class: ai_flow_plugins.blob_manager_plugins.oss_blob_manager.OssBlobManager
   blob_manager_config:
     access_key_id:
@@ -114,6 +119,7 @@ blob:
     bucket: 
     repo_name: 
     local_repository: 
+```
 
 ## AI Flow Workflow Config
 Workflow config is made up of job configs.
