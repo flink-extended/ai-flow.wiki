@@ -78,7 +78,6 @@ AIFlow Server started
 ...
 Airflow deploy path: /root/aiflow/airflow_deploy
 Visit http://127.0.0.1:8080/ to access the airflow web server.
-Visit http://127.0.0.1:8080/ to access the airflow web server.
 ```
 You can see the login page when visit http://127.0.0.1:8080/ and you can login with the default user name(admin) and password(admin).
 This is the scheduler web UI which you can see the workflows that you submitted.
