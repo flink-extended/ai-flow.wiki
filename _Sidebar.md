@@ -4,7 +4,7 @@
 
 #### User Guide
 * [[Installation | Install-AIFlow]]
-* [[Quick Start | https://github.com/alibaba/flink-ai-extended/blob/master/flink-ai-flow/QUICKSTART.md]]
+* [[Quick Start | Quick Start]]
 * [[Tutorial| Tutorial]]
 * [[Deployment| AIFlow-Deployment]]
 
