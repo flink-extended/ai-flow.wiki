@@ -64,38 +64,37 @@ When executing a workflow, AIFlow will upload the corresponding artifacts(code, 
 AIFlow relies on a blob manager to upload and download the artifacts. The blob manager is a pluggable component and currently AIFlow provides implementations based on local file system and Alibaba OSS out of the box.
 
 ### Implement a blob manager plugin
-To create a blob manager plugin, one needs to implement the following classes: 
-1. A subclass of ``ai_flow.plugin_interface.blob_manager_interface.BlobManager`` to upload and download artifacts.
-2. A subclass of ``ai_flow.plugin_interface.blob_manager_interface.BlobManagerFactory`` to let AIFlow discover and use the plugin.
+To create a blob manager plugin, one needs to implement a subclass of ``ai_flow.plugin_interface.blob_manager_interface.BlobManager`` to upload and download artifacts. To take configurations upon construction, the subclass should have a `__init__(self, config: Dict)` method. The configurations can be added when one setup AIFlow to use the custom blob manager (see next section).
 
 The [OssBlobManager](https://github.com/alibaba/flink-ai-extended/blob/master/flink-ai-flow/ai_flow_plugins/blob_manager_plugins/oss_blob_manager.py) is a good example for the other implementations.
 
-### Register a blob manager plugin
-Make sure you configure the blob manager plugin implementation in ``blob.blob_manager_class`` project configuration to specify the blob manager class and additional configurations. For the Local blob manager,
-you could configure the ``ai_flow_plugins.blob_manager_plugins.local_blob_manager.LocalBlobManager`` in ``blob.blob_manager_class`` project configuration as follows:
+### Use a custom blob manager
+To use a custom blob manager, users can set the ``blob.blob_manager_class`` config in the project configuration yaml file to specify the blob manager class and additional configurations. For example, the following configuration snippet sets up the OSS Blob Manager,
 
 ```
-
+    ...
     blob:
-        blob_manager_class: ai_flow_plugins.blob_manager_plugins.local_blob_manager.LocalBlobManager
+      blob_manager_class: ai_flow_plugins.blob_manager_plugins.oss_blob_manager.OssBlobManager
+      blob_manager_config:
+        access_key_id:
+        access_key_secret:
+        endpoint: 
+        bucket: 
+        repo_name: 
+        local_repository: 
+    ...
 ```
 
 ## Scheduler Plugin Interface
+By default, AIFlow server provides a modified version of AirFlow that supports event-based scheduling (EBS) to execute the workflows. Moreover, the scheduler also exposes the interface to manipulate the workflow and job executions. Although we are not aware of other schedulers capable of doing the same at this point, users can still create a custom scheduler for AIFlow if they want to.
 
-To create a scheduler plugin you will need to derive the``ai_flow.plugins_interface.scheduler_interface.Scheduler`` class and
-reference the objects you want to plug into AIFlow. Here's what the class you need to derive looks like:
+### Implement a scheduler plugin
+Compared with other plugins, implementation of the scheduler plugin might be a bit more involved. To create a scheduler plugin, one needs to implement a subclass of ``ai_flow.plugins_interface.scheduler_interface.Scheduler``. To take configurations upon construction, the subclass should have a `__init__(self, config: Dict)` method. The configurations for construction can be added to the AIFlow server configuration yaml file when one setup AIFlow server to use the custom scheduler. (see next section).
 
-You can derive the schedule plugin interface by inheritance (please refer to the ``ai_flow_plugins.scheduler_plugins.airflow_scheduler.AirFlowScheduler`` below).
-In the implementation, all options have been defined as class attributes, but you can also define them as config if you need to perform additional configuration.
+``ai_flow_plugins.scheduler_plugins.airflow_scheduler.AirFlowScheduler`` is a good example of the implementation of the scheduler plugin.
 
-Make sure you configure the user-defined scheduler plugin implementation in ``scheduler.scheduler_class_name`` scheduler configuration of
-``ai_flow.endpoint.server.server.AIFlowServer``.
-
-Scheduler Plugin Example
-
-The code below defines a scheduler plugin that injects a set of workflow and job scheduling definitions in Airflow, which contains ``notification_service_uri`` and ``airflow_deploy_path`` configuration items.
-
-In the above example, you could configure the Airflow scheduler in ``scheduler.scheduler_class_name`` scheduler configuration as follows:
+### Use a custom scheduler
+To let AIFlow use a custom scheduler, one should set the ``scheduler.scheduler_class_name`` configuration in the server configuration yaml file, along with the configuration to construct the custom scheduler. The following example shows how to setup AIFlow server to use `AirFlowScheduler`.
 
 ```
 
