@@ -102,7 +102,7 @@ The outputs of each job can be found under `${AIRFLOW_HOME}/logs/demo.simple_wor
 Run following command to stop notification server, Airflow Server and AI Flow Server:
 
 ```shell
-start-all-aiflow-services.sh
+stop-all-aiflow-services.sh
 ```
 ## Work with Docker
 
