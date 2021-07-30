@@ -6,6 +6,7 @@
 * [[Installation | Install-AIFlow]]
 * [[Quick Start | Quick Start]]
 * [[Tutorial| Tutorial]]
+* [[Configuration| Configuration]]
 * [[Deployment| AIFlow-Deployment]]
 
 #### Developer Guide
