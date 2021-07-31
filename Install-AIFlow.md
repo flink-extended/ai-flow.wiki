@@ -14,7 +14,7 @@ python3 -m venv /path/to/new/virtual/environment
 source /path/to/new/virtual/environment/bin/activate
 ```
 
-Use the following command to check if you have MySql installed and `mysql_config` is necessary to install the python dependency `mysqlclient`.
+Use the following command to check if you have MySql installed and if `mysql_config` exists.
 ```
 mysql --version
 mysql_config --version
@@ -39,8 +39,10 @@ export PATH="/usr/local/opt/mysql-client/bin:$PATH"
 ### Linux
 You may need to install MySQL development headers and libraries like so:
 
-- `sudo apt-get install python3-dev default-libmysqlclient-dev build-essential # Debian / Ubuntu`
-- `sudo yum install python3-devel mysql-devel # Red Hat / CentOS`
+```
+sudo apt-get install python3-dev default-libmysqlclient-dev build-essential # Debian / Ubuntu
+sudo yum install python3-devel mysql-devel # Red Hat / CentOS
+```
 
 
 # Install AIFlow
