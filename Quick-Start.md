@@ -12,7 +12,7 @@ The Quickstart will show you how to install AI Flow and help you get started wit
   * [Run Example In Docker](#run-example-in-docker)
 - [Troubleshooting](#troubleshooting)
 
-## Get Started
+## Running AI Flow locally
 ### Install AI Flow
 Please refer to [[Install AIFlow|Install AIFlow]] for the installation guide.
 
@@ -64,7 +64,7 @@ Run following command to stop notification server, Airflow Server and AI Flow Se
 ```shell
 stop-all-aiflow-services.sh
 ```
-## Work with Docker
+## Running AI Flow in Docker
 
 ### Build Image
 Currently we have not publish an image to Docker Hub, but a Dockerfile is provided, which helps users start the servers and submit workflows. You can build an image from source with following commands:
