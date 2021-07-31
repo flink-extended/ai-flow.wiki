@@ -76,14 +76,14 @@ docker build --rm -t ai-flow:v1 .
 ### Start Servers In Docker
 Now you have an image named ai-flow with tag v1. You can run image with following command.
 ```shell
-docker run -it  -p 8080:8080 ai-flow:v3 /bin/bash
+docker run -it  -p 8080:8080 ai-flow:v1 /bin/bash
 ```
-After that you can start servers refer to [Start Servers](#start-servers).
+After that you can start servers within container refer to [Start Servers](#start-servers).
 
 ### Run Example In Docker
 To submit a workflow, you can run following commands in docker command line.
 ```shell
-python ${FLINK_AI_FLOW_SOURCES}/examples/demo/workflows/simple_workflow/simple_workflow.py
+python /opt/aiflow/examples/demo/workflows/simple_workflow/simple_workflow.py
 ```
 You can find the scheduled workflow on the [Airflow Web Server](http://127.0.0.1:8080/).
 Once the workflow is done, you can check its correctness by viewing the output logs under `${AIRFLOW_HOME}/logs/demo.simple_workflow/` directory or via [Web UI](http://127.0.0.1:8080/). 
