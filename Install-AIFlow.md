@@ -8,12 +8,40 @@ This guide will show you how to install AIFlow.
 
 We strongly recommend using [virtualenv](https://virtualenv.pypa.io/en/latest/index.html) or other similar tools for an isolated Python environment in case of dependencies conflict error, e.g.
 
+
 ```shell
 python3 -m venv /path/to/new/virtual/environment
 source /path/to/new/virtual/environment/bin/activate
 ```
 
-Please refer to MySQL  [document](https://dev.mysql.com/doc/refman/8.0/en/installing.html) to install MySQL server and client if needed.
+Use the following command to check if you have MySql installed and `mysql_config` is necessary to install the python dependency `mysqlclient`.
+```
+mysql --version
+mysql_config --version
+```
+If any of the commands above do not exist, you should install MySQL following the guide below.
+## Install MySQL
+### macOS (Homebrew)
+Install MySQL
+
+```
+$ brew install mysql
+```
+
+If you don't want to install MySQL server, you can use mysql-client instead:
+
+```
+brew install mysql-client
+echo 'export PATH="/usr/local/opt/mysql-client/bin:$PATH"' >> ~/.bash_profile
+export PATH="/usr/local/opt/mysql-client/bin:$PATH"
+```
+
+### Linux
+You may need to install MySQL development headers and libraries like so:
+
+- `sudo apt-get install python3-dev default-libmysqlclient-dev build-essential # Debian / Ubuntu`
+- `sudo yum install python3-devel mysql-devel # Red Hat / CentOS`
+
 
 # Install AIFlow
 ## Install From PyPI
