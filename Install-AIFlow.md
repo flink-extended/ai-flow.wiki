@@ -21,7 +21,7 @@ Please refer to MySQL  [document](https://dev.mysql.com/doc/refman/8.0/en/instal
 Installing AIFlow from PyPI is as simple as running the following command
 
 ```
-pip install ai-flow
+pip install --index-url https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple ai-flow==0.0.9
 ```
 
 ## Install From Source
