@@ -44,13 +44,10 @@ This is the scheduler web UI which you can see the workflows that you submitted.
 
 ### Run Example
 
-We have prepared a simple workflow to get started, you could follow several steps to run it.
+We have prepared a [simple workflow](https://github.com/alibaba/flink-ai-extended/tree/master/flink-ai-flow/examples/demo) to get started, you could download it from source code to local machine and try it with following command.
 
 ```shell
-# The example is prepared in ${SOURCE_CODE_DIR}/examples/demo, ${SOURCE_CODE_DIR} is the absolute path 
-# of the flink-ai-flow source code (e.g. /tmp). Now you can submit the workflow to AI Flow Server.
-SOURCE_CODE_DIR=/tmp/flink-ai-extended/flink-ai-flow
-python ${SOURCE_CODE_DIR}/examples/demo/workflows/simple_workflow/simple_workflow.py
+python demo/workflows/simple_workflow/simple_workflow.py
 ```
 
 You can find the scheduled workflow on the [Airflow Web Server](http://127.0.0.1:8080/).
