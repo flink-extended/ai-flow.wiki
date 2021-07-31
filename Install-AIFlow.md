@@ -37,7 +37,7 @@ export PATH="/usr/local/opt/mysql-client/bin:$PATH"
 ```
 
 ### Linux
-You may need to install MySQL development headers and libraries like so:
+You can install MySQL development headers and libraries like so:
 
 ```
 sudo apt-get install python3-dev default-libmysqlclient-dev build-essential # Debian / Ubuntu
