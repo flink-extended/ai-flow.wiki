@@ -1,7 +1,6 @@
 # Quickstart
 The Quickstart will show you how to install AI Flow and help you get started with an example in AI Flow.
 
-- [Prerequisites](#prerequisites)
 - [Get Started](#get-started)
   * [Install AI Flow](#install-ai-flow)
   * [Start Servers](#start-servers)
@@ -13,56 +12,17 @@ The Quickstart will show you how to install AI Flow and help you get started wit
   * [Run Example In Docker](#run-example-in-docker)
 - [Troubleshooting](#troubleshooting)
 
-## Prerequisites
-1. python3.7
-2. pip
-3. MySQL
-4. yarn (1.22.10 or newer)
-
-We strongly recommend using [virtualenv](https://virtualenv.pypa.io/en/latest/index.html) or other similar tools for a isolated Python environment in case of dependencies conflict error, e.g.
-
-```shell
-python3 -m venv /path/to/new/virtual/environment
-source /path/to/new/virtual/environment/bin/activate
-```
-
-You need a started MySQL server. Please refer to MySQL  [document](https://dev.mysql.com/doc/refman/8.0/en/installing.html) to install mysql server and client if needed.
-Once MySQL service started, you could create a database for AI Flow to store meta data.
-```text
-# If your MySQL server version is 8.0+, please remind to create database with specific character set 
-# in case of primary key length error when creating Apache Airflow tables, like this:
-CREATE DATABASE airflow CHARACTER SET UTF8mb3 COLLATE utf8_general_ci;
-```
-
 ## Get Started
 ### Install AI Flow
-
-#### Install From PyPI
-
-```shell
-pip install ai-flow
-```
-
-#### Install From Source
-You can install ai-flow from source code with following commands:
-
-```shell
-cd flink-ai-extended
-sh flink-ai-flow/install_aiflow.sh
-```
-Some shell scripts like `start-all-aiflow-service.sh` will be installed with upon commands.
-You could run with `which start-all-aiflow-service.sh` to check if the scripts are installed successfully. 
-
-Note: depends on local environment, you may occur `mysql_config not found` errors if you did not installed mysql ever, 
-please refer to the [Troubleshooting](#troubleshooting) section to solve it.
+Please refer to [[Install AIFlow|Install AIFlow]] for the installation guide.
 
 ### Start Servers
-As you may know AI Flow contains three long running services, Notification service, AI Flow Server and Scheduler service(Apache Airflow by default), you could start all services with a single scripts `start-all-aiflow-service.sh` as below. 
+As you may know AI Flow contains three long running services, Notification service, AI Flow Server and Scheduler service(Apache Airflow by default), you could start all services with a single scripts `start-all-aiflow-services.sh` as below. 
 
 The mysql database that you prepared during [Prerequisites](#prerequisites) should be passed as parameter to store metadata scheduler.
 
 ```shell
-start-all-aiflow-service.sh mysql://user:password@ip_or_hostname/airflow
+start-all-aiflow-services.sh mysql://user:password@ip_or_hostname/airflow
 ```
 
 It will take a few minutes the first time you start. Once finished you will get the output like:
