@@ -21,7 +21,7 @@ Please refer to MySQL  [document](https://dev.mysql.com/doc/refman/8.0/en/instal
 Installing AIFlow from PyPI is as simple as running the following command
 
 ```
-pip install aiflow
+pip install ai-flow
 ```
 
 ## Install From Source
@@ -36,10 +36,8 @@ sh flink-ai-flow/bin/install_aiflow.sh
 Note: depends on your local environment, you may occur `mysql_config not found` error if you did not install MySQL, 
 please refer to the [Troubleshooting](#troubleshooting) section to solve it.
 
-Some shell scripts like start-aiflow.sh will be installed with upon commands.
-You could run with `which start-aiflow.sh` to check if the scripts are installed successfully. 
-
-For any other problems during the installation, please refer to the [Troubleshooting](#troubleshooting) section to see if it can help.
+Some shell scripts like `start-all-aiflow-services.sh` will be installed with upon commands.
+You could run with `which start-all-aiflow-services.sh` to check if the scripts are installed successfully. 
 
 # Troubleshooting
 ## OSError: mysql_config not found
