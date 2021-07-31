@@ -25,7 +25,7 @@ pip install ai-flow
 ```
 
 ## Install From Source
-To install AIFlow from source code, you need to have yarn (1.22.10 or newer) to compile the frontend of Airflow. Please refer to [Yarn Installation](https://classic.yarnpkg.com/en/docs/install) on how to install yarn. 
+To install AIFlow from source code, you need to have **yarn (1.22.10 or newer)** to compile the frontend of Airflow. Please refer to [Yarn Installation](https://classic.yarnpkg.com/en/docs/install) on how to install yarn. 
 
 You could run the following commands at the root directory of the source code to install AIFlow:
 
