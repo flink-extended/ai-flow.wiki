@@ -74,12 +74,11 @@ docker build --rm -t ai-flow:v1 .
 ```
 
 ### Start Servers In Docker
-Now you have an image named ai-flow with tag v1. You can start all servers by running the image.
-The mysql database that you created during [Prerequisites](#prerequisites-1) need to be passed, e.g.
+Now you have an image named ai-flow with tag v1. You can run image with following command.
 ```shell
-docker run -it -p 8080:8080 ai-flow:v1 mysql://user:password@ip_or_hostname/airflow
+docker run -it  -p 8080:8080 ai-flow:v3 /bin/bash
 ```
-Note, the `ip_or_hostname` should be replaced with `host.docker.internal`(if your MySQL server is started in host machine) or any valid IP address which can be accessed in docker.
+After that you can start servers refer to [Start Servers](#start-servers).
 
 ### Run Example In Docker
 To submit a workflow, you can run following commands in docker command line.
