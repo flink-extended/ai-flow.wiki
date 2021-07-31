@@ -1,5 +1,5 @@
 # Quickstart
-The Quickstart will show you how to install AI Flow and help you get started with an example in AI Flow.
+The Quickstart will show you how to start AI Flow and help you get started with an example in AI Flow.
 
 - [Running AI Flow locally](#running-ai-flow-locally)
   * [Install AI Flow](#install-ai-flow)
