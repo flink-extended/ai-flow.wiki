@@ -91,16 +91,12 @@ Once the workflow is done, you can check its correctness by viewing the output l
 
 
 ## Troubleshooting
-### 1. OSError: mysql_config not found
-If your are getting this error when installing AI Flow, you may have problem on mysqlclient installation.
-Please refer to mysqlclient's [document](https://github.com/PyMySQL/mysqlclient#install) to install mysqlclient properly.
-
-### 2. Can't connect to MySQL server in docker
+### 1. Can't connect to MySQL server in docker
 Detail message: `(2002, "Can't connect to MySQL server on '127.0.0.1' (115)")`
 
 If your MySQL server is started at your local machine, your need to replace `mysql://user:password@127.0.0.1/airflow` with `mysql://user:password@host.docker.internal/airflow`.
 
-### 3. caching_sha2_password could not be loaded
+### 2. caching_sha2_password could not be loaded
 
 Due to MySQL's [document](https://dev.mysql.com/doc/refman/8.0/en/upgrading-from-previous-series.html), caching_sha2_password is the the default authentication plugin since MySQL 8.0. If you meet this problem 
 when launching docker, you can fix it by changing it back to naive version. To do that, in your MySQL server on host machine, type following command:
