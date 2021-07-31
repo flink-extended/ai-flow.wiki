@@ -1,12 +1,12 @@
 # Quickstart
 The Quickstart will show you how to install AI Flow and help you get started with an example in AI Flow.
 
-- [Get Started](#get-started)
+- [Running AI Flow locally](#running-ai-flow-locally)
   * [Install AI Flow](#install-ai-flow)
   * [Start Servers](#start-servers)
   * [Run Example](#run-example)
   * [Stop Servers](#stop-servers)
-- [Work with Docker](#work-with-docker)
+- [Running AI Flow in Docker](#running-ai-flow-in-docker)
   * [Build Image](#build-image)
   * [Start Servers In Docker](#start-servers-in-docker)
   * [Run Example In Docker](#run-example-in-docker)
