@@ -41,7 +41,7 @@ Flink AI Flow's current components are:
 
 ### QuickStart
 
-You can use Flink AI Flow according to the guidelines of [Quick Start](https://github.com/alibaba/flink-ai-extended/blob/master/flink-ai-flow/QUICKSTART.md). Besides, you can also take a look at our 
+You can use Flink AI Flow according to the guidelines of [[Quick Start]]. Besides, you can also take a look at our 
 [[Tutorial]] for writing your own workflow.
 
 ### API
