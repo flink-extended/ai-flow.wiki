@@ -17,9 +17,7 @@ The Quickstart will show you how to start AI Flow and help you get started with 
 Please refer to [[Install AIFlow|Install AIFlow]] for the installation guide.
 
 ### Start Servers
-As you may know AI Flow contains three long running services, Notification service, AI Flow Server and Scheduler service(Apache Airflow by default), you could start all services with a single scripts `start-all-aiflow-services.sh` as below. 
-
-The mysql database that you prepared during [Prerequisites](#prerequisites) should be passed as parameter to store metadata scheduler.
+As you may know AI Flow contains three long running services, Notification service, AI Flow Server and Scheduler service(Apache Airflow by default), you could start all services with a single scripts `start-all-aiflow-services.sh` as below. The mysql database that you prepared during [[Installation|Install AIFlow]] should be passed as parameter to store metadata scheduler.
 
 ```shell
 start-all-aiflow-services.sh mysql://user:password@ip_or_hostname/airflow
@@ -44,7 +42,7 @@ This is the scheduler web UI which you can see the workflows that you submitted.
 
 ### Run Example
 
-We have prepared a [simple workflow](https://github.com/alibaba/flink-ai-extended/tree/master/flink-ai-flow/examples/demo) to get started, you could download it from source code to local machine and try it with following command.
+We have prepared a [simple workflow](https://github.com/alibaba/flink-ai-extended/tree/master/flink-ai-flow/examples/demo) to get started, you could download it to local machine and try it with following command.
 
 ```shell
 python demo/workflows/simple_workflow/simple_workflow.py
