@@ -17,7 +17,7 @@ The Quickstart will show you how to start AI Flow and help you get started with 
 Please refer to [[Install AIFlow|Install AIFlow]] for the installation guide.
 
 ### Start Servers
-As you may know AI Flow contains three long running services, Notification service, AI Flow Server and Scheduler service(Apache Airflow by default), you could start all services with a single scripts `start-all-aiflow-services.sh` as below. The mysql database that you prepared during [[Installation|Install AIFlow]] should be passed as parameter to store metadata scheduler.
+As described in [[design doc|FlinkAIFlowDesign]],  AI Flow contains three long running services, Notification service, AI Flow Server and Scheduler service(Apache Airflow by default), you could start all services with a single scripts `start-all-aiflow-services.sh` as below. The mysql database that you prepared during [[Installation|Install AIFlow]] should be passed as parameter to store metadata scheduler.
 
 ```shell
 start-all-aiflow-services.sh mysql://user:password@ip_or_hostname/airflow
@@ -37,8 +37,7 @@ AIFlow Server started
 Airflow deploy path: /root/aiflow/airflow_deploy
 Visit http://127.0.0.1:8080/ to access the airflow web server.
 ```
-You can see the login page when visit http://127.0.0.1:8080/ and you can login with the default user name(admin) and password(admin).
-This is the scheduler web UI which you can see the workflows that you submitted.
+You may have noticed that some logs are related to Apache Airflow, which is the default [[scheduler service|https://github.com/alibaba/flink-ai-extended/wiki/FlinkAIFlowDesign#scheduler-service]]. You can visit the scheduler [[Web UI|http://127.0.0.1:8080]] refer to the output and login with the default user name(admin) and password(admin), then you can see the workflows that you submitted.
 
 ### Run Example
 
