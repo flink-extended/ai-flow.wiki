@@ -3,8 +3,8 @@
 * [[Home | https://github.com/alibaba/flink-ai-extended/wiki]]
 
 #### User Guide
-* [[Installation | Install-AIFlow]]
 * [[Quick Start | Quick Start]]
+* [[Installation | Install-AIFlow]]
 * [[Tutorial| Tutorial]]
 * [[Configuration| Configuration]]
 * [[Deployment| AIFlow-Deployment]]
