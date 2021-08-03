@@ -51,7 +51,7 @@ sudo yum install python3-devel mysql-devel # Red Hat / CentOS
 Installing AIFlow from PyPI is as simple as running the following command
 
 ```
-pip install --index-url https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple ai-flow==0.0.9
+pip install ai-flow
 ```
 
 ## Install From Source
