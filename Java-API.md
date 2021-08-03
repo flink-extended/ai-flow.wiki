@@ -6,7 +6,7 @@ Flink AI Flow 0.1.0 is our latest stable release.
 
 You can add the following dependencies to your `pom.xml` to include AIFlow Service client in your project. These dependencies include a AIFlow GRPC client to visit the Python `AIFlowServer`.
 
-```
+```xml
 <dependency>
   <groupId>org.aiflow</groupId>
   <artifactId>aiflow-client</artifactId>
@@ -19,7 +19,7 @@ You can add the following dependencies to your `pom.xml` to include AIFlow Servi
 
 You can add the following dependencies to your `pom.xml` to include a Notification Service client in your project.
 
-```
+```xml
 <dependency>
   <groupId>org.aiflow</groupId>
   <artifactId>notification-client</artifactId>
