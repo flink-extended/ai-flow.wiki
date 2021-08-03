@@ -10,6 +10,7 @@
 * [[Deployment| AIFlow-Deployment]]
 #### API
 * [Python API](https://flink-ai-flow.readthedocs.io/en/latest/)
+* [[Java API| Java API]]
 
 #### Developer Guide
 * [[Overall Design| FlinkAIFlowDesign]]
