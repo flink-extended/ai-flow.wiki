@@ -30,11 +30,14 @@ db_uri: {db_uri} # sqlite:////path/to/airflow/aiflow.db or mysql://username:pass
 db_type: {db_type} # sql_lite or mysql
 # whether to start the scheduler service
 start_scheduler_service: True
-# uri of notification service
-notification_uri: localhost:50052
+
+# whether to start the default notification service, default is True
+# start_default_notification: True
+# uri of the notification service. Use the server_ip: server_port if not set.
+# notification_uri: localhost:50051
 # scheduler config
 scheduler:
-  scheduler_class_name: ai_flow_plugins.scheduler_plugins.airflow.airflow_scheduler.AirFlowScheduler
+  scheduler_class: ai_flow_plugins.scheduler_plugins.airflow.airflow_scheduler.AirFlowScheduler
   scheduler_config:
     airflow_deploy_path: /absolute/path/to/airflow/airflow_deploy
     notification_service_uri: localhost:50052
