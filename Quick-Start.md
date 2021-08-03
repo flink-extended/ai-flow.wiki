@@ -103,7 +103,8 @@ Then restart MySQL service and the docker image.
 
 ### 3. pytz.exceptions.UnknownTimeZoneError: 'Can not find any timezone configuration'
 
-It is a common problem in Ubantu, the solution is set the locale environment variable correctly, e.g.
+The `UnknownTimeZoneError` is a common problem in Ubuntu when starting the airflow, which can refer to [pytz.exceptions.UnknownTimeZoneError: 'Can not find any timezone configuration'](https://github.com/linuxserver/docker-headphones/issues/43). The solution is to set the locale environment variable `TZ` correctly, e.g.
+
 ```
 export TZ=America/Indiana/Indianapolis
 ```
