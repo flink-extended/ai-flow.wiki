@@ -8,7 +8,7 @@
 * [[Tutorial| Tutorial]]
 * [[Configuration| Configuration]]
 * [[Deployment| AIFlow-Deployment]]
-* [API Documentation](https://flink-ai-flow.readthedocs.io/en/latest/)
+* [Python API](https://flink-ai-flow.readthedocs.io/en/latest/)
 #### Developer Guide
 * [[Overall Design| FlinkAIFlowDesign]]
 * [[AI Flow Plugin Development | Plugins]]
