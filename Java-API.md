@@ -12,7 +12,6 @@ You can add the following dependencies to your `pom.xml` to include AIFlow Servi
   <artifactId>aiflow-client</artifactId>
   <version>0.1.0</version>
 </dependency>
-<dependency>
 ```
 
 ## Notification Client
@@ -25,7 +24,6 @@ You can add the following dependencies to your `pom.xml` to include a Notificati
   <artifactId>notification-client</artifactId>
   <version>0.1.0</version>
 </dependency>
-<dependency>
 ```
 
 # Client JavaDoc
