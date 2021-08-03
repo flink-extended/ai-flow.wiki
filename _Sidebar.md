@@ -9,7 +9,7 @@
 * [[Configuration| Configuration]]
 * [[Deployment| AIFlow-Deployment]]
 #### API
-* [Python API](https://flink-ai-flow.readthedocs.io/en/latest/)
+* [[Python API | Python API]]
 * [[Java API| Java API]]
 
 #### Developer Guide
