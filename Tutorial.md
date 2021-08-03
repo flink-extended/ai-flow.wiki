@@ -14,19 +14,19 @@ Furthermore, in this workflow, the training job will be a periodical batch job u
 
 ## Configuration of Flink AI Flow Server
 To work with Flink AI Flow, we should add some configurations for Flink AI Flow Server.
-The config file, named as `master.yaml`, should locate in `$AIRFLOW_HOME` or `~/airflow` directory.
+The config file, named as `aiflow_server.yaml`, should locate in `$AIRFLOW_HOME` or `~/airflow` directory.
 
 Remember to update fields according to your own environment.
 
-### master.yaml
+### aiflow_server.yaml
 ```yaml
- # Config of master server
+ # Config of AI Flow Server
 # endpoint of AI Flow Server
 server_ip: localhost
 server_port: 50051
 # uri of database backend of AIFlow server
 db_uri: {db_uri} # sqlite:////path/to/airflow/aiflow.db or mysql://username:password@127.0.0.1/airflow
-# type of database backend in master
+# type of database backend in AI Flow Server
 db_type: {db_type} # sql_lite or mysql
 # whether to start the scheduler service
 start_scheduler_service: True
