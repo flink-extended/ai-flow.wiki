@@ -101,5 +101,10 @@ FLUSH PRIVILEGES;
 ```
 Then restart MySQL service and the docker image.
 
+### 3. pytz.exceptions.UnknownTimeZoneError: 'Can not find any timezone configuration'
 
+It is a common problem in Ubantu, the solution is set the locale environment variable correctly, e.g.
+```
+export TZ=America/Indiana/Indianapolis
+```
 
