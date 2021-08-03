@@ -28,7 +28,7 @@ Install MySQL
 $ brew install mysql
 ```
 
-If you don't want to install MySQL server, you can use mysql-client instead:
+If you don't want to install MySQL server and you have a running MySQL running somewhere, you can use mysql-client instead:
 
 ```
 brew install mysql-client
