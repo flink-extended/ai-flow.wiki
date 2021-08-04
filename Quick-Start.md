@@ -128,3 +128,14 @@ It is a common problem in Ubantu, the solution is set the locale environment var
 export TZ=America/Indiana/Indianapolis
 ```
 
+### 4. ValueError: unknown locale: UTF-8
+
+You may meet this error with earlier version of Python, please set the environment variables like below.
+```text
+export LANGUAGE=en_US.UTF-8
+export LANG=en_US.UTF-8
+export LC_ALL=en_US.UTF-8
+export LC_CTYPE=en_US.UTF-8
+export LC_MESSAGES=en_US.UTF-8
+```
+
