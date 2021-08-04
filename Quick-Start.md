@@ -1,33 +1,58 @@
 # Quickstart
 The Quickstart will show you how to start AI Flow and help you get started with an example in AI Flow.
 
+- [Prepare Database](#prepare-database)
+  * [Install and Start MySQL Server](#install-and-start-mysql-server)
+  * [Create User and Database](#create-user-and-database)
 - [Running AI Flow locally](#running-ai-flow-locally)
   * [Install AI Flow](#install-ai-flow)
   * [Start Servers](#start-servers)
-  * [Run Example](#run-example)
-  * [Stop Servers](#stop-servers)
 - [Running AI Flow in Docker](#running-ai-flow-in-docker)
   * [Build Image](#build-image)
   * [Start Servers In Docker](#start-servers-in-docker)
-  * [Run Example In Docker](#run-example-in-docker)
+- [Run Example](#run-example)
+- [Stop Servers](#stop-servers)
 - [Troubleshooting](#troubleshooting)
+
+## Prepare Database
+Currently only MySQL is supported to be used as storage backend.
+
+### Install and Start MySQL Server
+If you've got a started MySQL Server somewhere, please skip this section.
+#### Locally
+Please refer to [[MySQL Installation|https://dev.mysql.com/doc/refman/8.0/en/installing.html]] to install MySQL locally.
+
+#### Docker
+```
+docker run --name aiflow-mysql -e MYSQL_ROOT_PASSWORD=root -d -p3306:3306 mysql:8
+```
+
+### Create User and Database
+```
+# create default user and password
+CREATE USER 'aiflow' IDENTIFIED BY 'aiflow';
+GRANT ALL PRIVILEGES ON airflow.* TO 'aiflow';
+
+# create database
+CREATE DATABASE aiflow CHARACTER SET utf8 COLLATE utf8_unicode_ci;
+```
 
 ## Running AI Flow locally
 ### Install AI Flow
 Please refer to [[Install AIFlow|Install AIFlow]] for the installation guide.
 
 ### Start Servers
-As described in [[design doc|FlinkAIFlowDesign]],  AI Flow contains three long running services, Notification service, AI Flow Server and Scheduler service(Apache Airflow by default), you could start all services with a single scripts `start-all-aiflow-services.sh` as below. The mysql database that you prepared during [[Installation|Install AIFlow]] should be passed as parameter to store metadata scheduler.
+As described in [[design doc|FlinkAIFlowDesign]],  AI Flow contains three long running services, Notification service, AI Flow Server and Scheduler service(Apache Airflow by default), you could start all services with a single scripts `start-all-aiflow-services.sh` as below. The mysql database that you prepared during [Prepare Database](#prepare-database) should be passed as parameter to store metadata.
 
 ```shell
-start-all-aiflow-services.sh mysql://user:password@ip_or_hostname/airflow
+start-all-aiflow-services.sh mysql://aiflow:aiflow@localhost/aiflow
 ```
 
 It will take a few minutes the first time you start. Once finished you will get the output like:
 
 ```text
 ~/airflow/airflow.cfg does not exist creating one.
-DB: mysql://airflow:***@host.docker.internal/airflow
+DB: mysql://aiflow:***@127.0.0.1/aiflow
 Initialization done
 Try to create admin airflow user
 Admin user admin created
@@ -37,27 +62,8 @@ AIFlow Server started
 Airflow deploy path: /root/aiflow/airflow_deploy
 Visit http://127.0.0.1:8080/ to access the airflow web server.
 ```
-You may have noticed that some logs are related to Apache Airflow, which is the default [[scheduler service|https://github.com/alibaba/flink-ai-extended/wiki/FlinkAIFlowDesign#scheduler-service]]. You can visit the scheduler [[Web UI|http://127.0.0.1:8080]] refer to the output and login with the default user name(admin) and password(admin), then you can see the workflows that you submitted.
+You may have noticed that some logs are related to Apache Airflow, that is because Apache Airflow is the default [[scheduler service|https://github.com/alibaba/flink-ai-extended/wiki/FlinkAIFlowDesign#scheduler-service]]. To check the scheduler started successfully, you can visit the scheduler [[Web UI|http://127.0.0.1:8080]] with the default user name(admin) and password(admin).
 
-### Run Example
-
-We have prepared a [simple workflow](https://github.com/alibaba/flink-ai-extended/tree/master/flink-ai-flow/examples/demo) to get started, you could download it to local machine and try it with following command.
-
-```shell
-python demo/workflows/simple_workflow/simple_workflow.py
-```
-
-You can find the scheduled workflow on the [Airflow Web Server](http://127.0.0.1:8080/).
-
-The outputs of each job can be found under `${AIRFLOW_HOME}/logs/demo.simple_workflow`.
-
-### Stop Servers
-
-Run following command to stop notification server, Airflow Server and AI Flow Server:
-
-```shell
-stop-all-aiflow-services.sh
-```
 ## Running AI Flow in Docker
 
 ### Build Image
@@ -72,16 +78,30 @@ Now you have an image named ai-flow with tag v1. You can run image with followin
 ```shell
 docker run -it  -p 8080:8080 ai-flow:v1 /bin/bash
 ```
-After that you can start servers within container refer to [Start Servers](#start-servers).
+After that you can start servers within container same as [Start Servers Locally](#start-servers).
 
-### Run Example In Docker
-To submit a workflow, you can run following commands in docker command line.
+## Run Example
+
+We have prepared some examples to get started, you can download from [release source](https://github.com/alibaba/flink-ai-extended/releases/download/ai-flow-release-0.1.0/ai-flow-examples.tar.gz). Once downloaded, you can run following commands to submit a simple workflow.
+
 ```shell
-python /opt/aiflow/examples/demo/workflows/simple_workflow/simple_workflow.py
+wget https://github.com/alibaba/flink-ai-extended/releases/download/ai-flow-release-0.1.0/ai-flow-examples.tar.gz -O /tmp/ai-flow-examples.tar.gz
+tar -zxvf /tmp/ai-flow-examples.tar.gz -C /tmp
+python /tmp/examples/demo/workflows/simple_workflow/simple_workflow.py
 ```
-You can find the scheduled workflow on the [Airflow Web Server](http://127.0.0.1:8080/).
-Once the workflow is done, you can check its correctness by viewing the output logs under `${AIRFLOW_HOME}/logs/demo.simple_workflow/` directory or via [Web UI](http://127.0.0.1:8080/). 
+You can view workflow definition in simple_workflow.py. There are 2 jobs in workflow, the first one runs `echo hello_1` once the workflow submitted and the second one runs `echo hello_2` after the first one finished.
 
+You can see your workflow and the outputs of each job on the [Airflow Web Server](http://127.0.0.1:8080/).
+
+For more details about how to write your own workflow, please refer to [[Tutorial|Tutorial]]
+
+## Stop Servers
+
+Run following command to stop notification server, Airflow Server and AI Flow Server:
+
+```shell
+stop-all-aiflow-services.sh
+```
 
 ## Troubleshooting
 ### 1. Can't connect to MySQL server in docker
@@ -103,8 +123,7 @@ Then restart MySQL service and the docker image.
 
 ### 3. pytz.exceptions.UnknownTimeZoneError: 'Can not find any timezone configuration'
 
-The `UnknownTimeZoneError` is a common problem in Ubuntu when starting the airflow, which can refer to [pytz.exceptions.UnknownTimeZoneError: 'Can not find any timezone configuration'](https://github.com/linuxserver/docker-headphones/issues/43). The solution is to set the locale environment variable `TZ` correctly, e.g.
-
+It is a common problem in Ubantu, the solution is set the locale environment variable correctly, e.g.
 ```
 export TZ=America/Indiana/Indianapolis
 ```
