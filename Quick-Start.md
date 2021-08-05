@@ -45,7 +45,7 @@ Please refer to [[Install AIFlow|Install AIFlow]] for the installation guide.
 As described in [[design doc|FlinkAIFlowDesign]],  AI Flow contains three long running services, Notification service, AI Flow Server and Scheduler service(Apache Airflow by default), you could start all services with a single scripts `start-all-aiflow-services.sh` as below. The mysql database that you prepared during [Prepare Database](#prepare-database) should be passed as parameter to store metadata.
 
 ```shell
-start-all-aiflow-services.sh mysql://aiflow:aiflow@localhost/aiflow
+start-all-aiflow-services.sh mysql://aiflow:aiflow@127.0.0.1/aiflow
 ```
 
 It will take a few minutes the first time you start. Once finished you will get the output like:
@@ -93,7 +93,7 @@ You can view workflow definition in simple_workflow.py. There are 2 jobs in work
 
 You can see your workflow and the outputs of each job on the [Airflow Web Server](http://127.0.0.1:8080/).
 
-For more details about how to write your own workflow, please refer to [[Tutorial|Tutorial]]
+For more details about how to write your own workflow, please refer to [[Tutorial|Tutorial]].
 
 ## Stop Servers
 
