@@ -4,10 +4,10 @@ The Quickstart will show you how to start AI Flow and help you get started with 
 - [Prepare Database](#prepare-database)
   * [Install and Start MySQL Server](#install-and-start-mysql-server)
   * [Create User and Database](#create-user-and-database)
-- [Run AI Flow locally](#running-ai-flow-locally)
+- [Run AI Flow locally](#run-ai-flow-locally)
   * [Install AI Flow](#install-ai-flow)
   * [Start Servers](#start-servers)
-- [Run AI Flow in Docker](#running-ai-flow-in-docker)
+- [Run AI Flow in Docker](#run-ai-flow-in-docker)
   * [Build Image](#build-image)
   * [Start Servers In Docker](#start-servers-in-docker)
 - [Run Example](#run-example)
@@ -37,7 +37,7 @@ GRANT ALL PRIVILEGES ON airflow.* TO 'aiflow';
 CREATE DATABASE aiflow CHARACTER SET utf8 COLLATE utf8_unicode_ci;
 ```
 
-## Running AI Flow locally
+## Run AI Flow locally
 ### Install AI Flow
 Please refer to [[Install AIFlow|Install AIFlow]] for the installation guide.
 
@@ -64,7 +64,7 @@ Visit http://127.0.0.1:8080/ to access the airflow web server.
 ```
 You may have noticed that some logs are related to Apache Airflow, that is because Apache Airflow is the default [[scheduler service|https://github.com/alibaba/flink-ai-extended/wiki/FlinkAIFlowDesign#scheduler-service]]. To check the scheduler started successfully, you can visit the scheduler [[Web UI|http://127.0.0.1:8080]] with the default user name(admin) and password(admin).
 
-## Running AI Flow in Docker
+## Run AI Flow in Docker
 
 ### Build Image
 Currently we have not publish an image to Docker Hub, but a Dockerfile is provided, which helps users start the servers and submit workflows. You can build an image from source with following commands:
