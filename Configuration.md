@@ -17,9 +17,10 @@ Table of Contents
          * [HDFS](#hdfs)
          * [OSS](#oss)
    * [AI Flow Workflow Config](#ai-flow-workflow-config)
+      * [Periodic Config](#periodic-config)
+      * [User-defined Properties](#user-defined-properties)
       * [Job Config](#job-config)
          * [General Config](#general-config)
-         * [Periodic Config](#periodic-config)
          * [Python Job Config](#python-job-config)
          * [Flink Job Config](#flink-job-config)
          * [Bash Job Config](#bash-job-config)
@@ -144,23 +145,10 @@ blob:
 ```
 
 ## AI Flow Workflow Config
-Workflow config is made up of job configs.
+Workflow config consists of job configs, workflow-level periodic config, user define properties.
 
-### Job Config
-AI Flow currently supports bash, python and flink jobs.
-
-#### General Config
-Any job in AI Flow contains following configs:
-```yaml
-job_name:
-  job_type: 
-  periodic_config:
-  properties:
-```
-Note, the job config is started with the job name(e.g. `train_job`). And under the job name, we can set the type of the job, the properties of the job and the periodic scheduling pattern.
-
-#### Periodic Config
-Support two types of periodic configs are supported:
+### Periodic Config
+Periodic config of a workflow will trigger multiple workflow executions. Support two types of periodic configs are supported:
 1. cron config
 pattern:
 ```yaml
@@ -186,6 +174,32 @@ start_date_expression:
 
 interval_expression:
 `days:int,hours:int,minutes:int,seconds:int`
+
+
+### User-defined Properties
+```yaml
+properties:
+  name0: value0
+  name1: value1
+```
+
+### Job Config
+AI Flow currently supports bash, python and flink jobs.
+
+#### General Config
+Any job in AI Flow contains following configs:
+```yaml
+job_name:
+  job_type: python
+  periodic_config:
+    interval: "0,0,0,60"
+  properties:
+```
+Note, the job config is started with the job name(e.g. `train_job`). And under the job name, we can set the type of the job, the properties of the job and the periodic scheduling pattern.
+
+#### Periodic Config
+The periodic config of a job shares the same patterns with the workflow-level periodic config. 
+The difference is that periodic jobs are triggered and executed periodically in only one workflow execution.
 
 
 #### Python Job Config
