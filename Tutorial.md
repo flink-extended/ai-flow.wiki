@@ -9,7 +9,7 @@ This tutorial will show you how to write a workflow using AI Flow and walk you t
 
 In the tutorial, we will write a simplified machine learning workflow to train a KNN model using iris training dataset and verify the effectiveness of the model in prediction job. 
 
-Furthermore, in this workflow, the training job will be a periodical batch job using scikit learn library. Once the batch training job finishes, we will start a validation job to validate the correctness and generalization ability of the generated model. Finally, when a model is validated, we will start a flink  job to utilize the model to do prediction(inference) and save predication results to a local file.
+Furthermore, in this workflow, the training job will be a periodical batch job using scikit learn library. Once the batch training job finishes, we will start a validation job to validate the correctness and generalization ability of the generated model. Finally, when a model is validated, we will start a flink  job to utilize the model to do prediction(inference) and save prediction results to a local file.
 
 
 ## Configuration of Flink AI Flow Server
@@ -178,7 +178,7 @@ In the following codes, we define a training job of our workflow:
                                  model_info=train_model)
 ```
 
-In the above codes, methods like `register_dataset` and `register_model` are just used to save same metadata(e.g., the name of the model or the uri of the dataset) into the database. The return value of these methods are some metadata objects(e.g. `DatasetMeta` or `ModelMeta`), which can be used to query database or serve as parameters of other methods.
+In the above codes, methods like `register_dataset` and `register_model` are just used to save some metadata(e.g., the name of the model or the uri of the dataset) into the database. The return value of these methods are some metadata objects(e.g. `DatasetMeta` or `ModelMeta`), which can be used to query database or serve as parameters of other methods.
 
 On the other hand, `read_dataset()` and `train()` are of another type. We call them `Operators` as they have some specific semantics and will create corresponding `AINodes`. Then, how do we define the data dependency of those newly created nodes? We just put the output of `read_dataset` method into the `input` arg of `train()` method. Such codes imply input of the training node created by`train()` is the output of the node created by `read_dataset()` .  The return values of methods like `train()` are `Channel` or list of `Channel`s.
 
@@ -191,7 +191,7 @@ In the example, AINode N0 has 3 outputs(i.e., 3 channels whose source node is N0
 
 
 
-Currently, the only puzzle left is how do we implement the processors including `DatasetReader()` and `ModelTrainer()`. We will introduce them later in [Implementing custom processor Processors](#implementing-custom-processors) section. Next, let's pay attention to defining the Validation and Prediction jobs.
+Currently, the only puzzle left is how to implement the processors including `DatasetReader()` and `ModelTrainer()`. We will introduce them later in [Implementing custom processor Processors](#implementing-custom-processors) section. Next, let's pay attention to defining the Validation and Prediction jobs.
 
 ###  Defining the Validation Job and the Prediction Job
 
