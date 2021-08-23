@@ -8,6 +8,7 @@
 * [[Tutorial| Tutorial]]
 * [[Configuration| Configuration]]
 * [[Deployment| AIFlow-Deployment]]
+* [[High Availability | High Availability]]
 #### API
 * [[Python API | Python API]]
 * [[Java API| Java API]]
