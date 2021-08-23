@@ -1,0 +1,32 @@
+# Overview
+This guide provides an overview of High Availability feature of each component in AI Flow. 
+Also it will show you how to configure and use them.
+
+# Notification Service
+AI Flow leverages Notification Service for message distribution among all processes so it's essential to keep it available. Notification Service is an embedded service in AI Flow Server by default for easier deployment, however, if you want to enable High Availability feature, 
+it must be started as separate service.
+
+## Start Notification Service Cluster
+Suppose you choose MySQL as storage database and have 3 nodes to run Notification Service with HA enabled.
+
+```text
+export DATABASE_CONN=mysql://username:password@database/table
+
+# Run on node1
+start_notification_service.py --enable-ha=True --database-conn=${DATABASE_CONN} --server-uri=node1_ip:50052
+# Run on node2
+start_notification_service.py --enable-ha=True --database-conn=${DATABASE_CONN} --server-uri=node2_ip:50052
+# Run on node3
+start_notification_service.py --enable-ha=True --database-conn=${DATABASE_CONN} --server-uri=node3_ip:50052
+```
+Now you can see ```Notification master started``` on each node and the cluster of Notification Service is ready.
+
+## Configure AI Flow Server
+1. start_default_notification：In order to use the HA-cluster, you have to turn off the default embedded Notification Service.
+```text
+start_default_notification: False
+```
+2. notification_uri：Set the URIs of Notification servers you started with comma separated.
+```text
+notification_uri: node1_ip:50052,node2_ip:50052,node3_ip:50052
+```
