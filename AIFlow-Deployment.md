@@ -48,70 +48,59 @@ optional arguments:
 If you see "Notification master started.", the notification service is successfully started.
 
 # Airflow As Scheduler
-We use enhanced Airflow as an event-based scheduler.
+We use enhanced Airflow as an event-based scheduler and both [[LocalExecutor|https://airflow.apache.org/docs/apache-airflow/stable/executor/local.html]] and [[CeleryExecutor|https://airflow.apache.org/docs/apache-airflow/stable/executor/celery.html#]] are supported. Follow below steps to initialize configuration and start the Airflow scheduler.
 
-1. Set environment variable
+## LocalExecutor
+1. Set environment variables.
 ```
-export AIRFLOW_HOME=/airflow/home
+export AIRFLOW_HOME=~/airflow/home
 export MYSQL_CONN=mysql://username:password@database/table
 ```
-
-2. Prepare the Airflow Configuration.
-Running the following script will create an airflow.cfg at the $AIRFLOW_HOME directory. It is configured to use the event-based scheduler.
+2. Prepare the Airflow configuration.
 ```
-cd ${AIRFLOW_HOME}
-
-airflow config list
-mv airflow.cfg airflow.cfg.tmpl
-awk "{gsub(\"sql_alchemy_conn = sqlite:///${AIRFLOW_HOME}/airflow.db\", \"sql_alchemy_conn = ${MYSQL_CONN}\"); \
-    gsub(\"load_examples = True\", \"load_examples = False\"); \
-    gsub(\"load_default_connections = True\", \"load_default_connections = False\"); \
-    gsub(\"dag_dir_list_interval = 300\", \"dag_dir_list_interval = 3\"); \
-    gsub(\"executor = SequentialExecutor\", \"executor = LocalExecutor\"); \
-    gsub(\"dags_are_paused_at_creation = True\", \"dags_are_paused_at_creation = False\"); \
-    gsub(\"# mp_start_method =\", \"mp_start_method = forkserver\"); \
-    gsub(\"# scheduler =\", \"scheduler = EventBasedSchedulerJob\"); \
-    gsub(\"execute_tasks_new_python_interpreter = False\", \"execute_tasks_new_python_interpreter = True\"); \
-    gsub(\"min_serialized_dag_update_interval = 30\", \"min_serialized_dag_update_interval = 0\"); \
-    print \$0}" airflow.cfg.tmpl > airflow.cfg
+init-airflow-env.sh ${MYSQL_CONN}
+```
+3. Start the Scheduler
+```
+start-airflow.sh $MYSQL_CONN
 ```
 
-3. Prepare database
+## CeleryExecutor
+1. Prepare broker and backend. Celery needs a broker and a result backend to distribute and store tasks. For more information about setting up broker and result backend, refer to the exhaustive [[Celery documentation on the topic|https://docs.celeryproject.org/en/latest/getting-started/]].
+
+2. Set environment variables
 ```
-airflow db init
+export AIRFLOW_HOME=~/airflow/home
+export MYSQL_CONN=mysql://username:password@database/table
+
+# You need to set the broker and result backend to value you set up in step1. 
+# E.g. set both broker and result backend to redis://redis:6379/0.
+export BROKER_URL=redis://redis:6379/0
+export RESULT_BACKEND=redis://redis:6379/0
 ```
 
-4. Create Admin user
+3. Prepare the Airflow configuration. To enable CeleryExecutor of scheduler, you need to run following command on scheduler server and all celery workers to make sure the configuration among hosts are equivalent. The broker url and result backend you set up should be passed as well.
 ```
-# create a default Admin user for airflow
-airflow users create \
-    --username admin \
-    --password admin \
-    --firstname admin \
-    --lastname admin \
-    --role Admin \
-    --email admin@example.org
+init-airflow-with-celery-executor.sh $MYSQL_CONN $BROKER_URL $RESULT_BACKEND
 ```
 
-5. Start airflow scheduler
+4. Start Celery cluster.
 ```
-AIRFLOW_DEPLOY_PATH="${AIRFLOW_HOME}/airflow_deploy"
-airflow event_scheduler --subdir=${AIRFLOW_DEPLOY_PATH} --server-uri ${NOTIFICATION_SERVICE_URI}
+# Run following command on every Celery nodes in cluster, you may see ```celery@node_id ready.``` once worker started successfully.
+airflow celery worker
 ```
-Note that the default server-uri is localhost:50052, you may need to set the server-uri to match the notification service we started.
 
-6. Start airflow webserver
+5. Start the Scheduler
 ```
-airflow webserver
+start-airflow.sh $MYSQL_CONN
 ```
-After the webserver started, you should see the log print out the port it is listening on. And you should be able to log in with the Admin user created.
 
 # AIFlow Server
 AIFlow server and the airflow scheduler should run on the same machine, as they rely on the filesystem to submit workflow.
 
 ## Configuration
 
-To start an AIFlow server, you need to prepare a configuration file, `master.yaml`. AIFLow will look for the `master.yaml` in the $AIRFLOW_HOME directory or $HOME/airflow directory if $AIRFLOW_HOME is not set. Therefore, you should have the `master.yaml` in the right place. And the configuration file we will be using is the following.
+To start an AIFlow server, you need to prepare a configuration file, `master.yaml`. AIFLow will look for the `master.yaml` in the $AIFLOW_HOME directory or $HOME/aiflow directory if $AIFLOW_HOME is not set. Therefore, you should have the `master.yaml` in the right place. And the configuration file we will be using is the following.
 
 ```
 # Config of master server
@@ -151,7 +140,7 @@ scheduler:
   scheduler_class: ai_flow_plugins.scheduler_plugins.airflow.airflow_scheduler.AirFlowScheduler
   scheduler_config:
     # AirFlow dag file deployment directory, i.e., where the airflow dag will be.
-    airflow_deploy_path: /airflow_deploy
+    airflow_deploy_path: ~/aiflow/airflow_deploy
     # Notification service uri used by the scheduler service.
     notification_service_uri: localhost:50052
 ```
@@ -164,6 +153,6 @@ Note:
 ## Start the aiflow server
 You can start the aiflow server with the following command.
 ```
-start_aiflow.py
+start_aiflow.sh
 ```
 And you should see "AIFlow server started".
