@@ -24,19 +24,21 @@ To start the notification service, you can run the start_notification_service.py
 usage: start_notification_service.py [-h] [--port PORT]
                                      [--database-conn DATABASE_CONN]
                                      [--enable-ha ENABLE_HA]
-                                     [--server-uris SERVER_URIS]
+                                     [--server-uri SERVER_URI]
 
 optional arguments:
   -h, --help            show this help message and exit
-  --port PORT           The port on which to run notification service， default is 50052
+  --port PORT           The port on which to run notification service， default
+                        is 50052
   --database-conn DATABASE_CONN
                         Database connection info
   --enable-ha ENABLE_HA
                         Whether to start a notification service with HA
-                        enabled, default is false
-  --server-uris SERVER_URIS
-                        When HA is enabled, multiple server URIs must be set
-                        with comma separated
+                        enabled, default is False
+  --server-uri SERVER_URI
+                        Need to be set when HA is enabled. It should be the
+                        URI of local notification server that can be reached
+                        from others
 ```
 
 - Start a notification service with default port
