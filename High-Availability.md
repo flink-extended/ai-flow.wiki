@@ -22,11 +22,16 @@ start_notification_service.py --enable-ha=True --database-conn=${DATABASE_CONN} 
 Now you can see ```Notification master started``` on each node and the cluster of Notification Service is ready.
 
 ## Configure AI Flow Server
-1. start_default_notification：In order to use the HA-cluster, you have to turn off the default embedded Notification Service.
+By default the AI Flow contains an embedded Notification Service. In order to use the HA-cluster, you have to modify some configuration in ```aiflow_server.yaml``` and environment variables.
+1. start_default_notification：Turn off the default embedded Notification Service.
 ```text
 start_default_notification: False
 ```
 2. notification_uri：Set the URIs of Notification servers you started with comma separated.
 ```text
 notification_uri: node1_ip:50052,node2_ip:50052,node3_ip:50052
+```
+3. Set the environment variable for 
+```
+export NOTIFICATION_SERVER_URI='node1_ip:50052,node2_ip:50052,node3_ip:50052'
 ```
