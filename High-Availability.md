@@ -23,15 +23,22 @@ Now you can see ```Notification master started``` on each node and the cluster o
 
 ## Configure AI Flow Server
 By default the AI Flow contains an embedded Notification Service. In order to use the HA-cluster, you have to modify some configuration in ```aiflow_server.yaml``` and environment variables.
-1. start_default_notification：Turn off the default embedded Notification Service.
+1. conf[start_default_notification]: Turn off the default embedded Notification Service.
 ```text
 start_default_notification: False
 ```
-2. notification_uri：Set the URIs of Notification servers you started with comma separated.
+2. conf[notification_uri]: Set the URIs of Notification servers you started with comma separated.
 ```text
 notification_uri: node1_ip:50052,node2_ip:50052,node3_ip:50052
 ```
-3. Set the environment variable for 
+3. env[NOTIFICATION_SERVER_URI]: Run following command before starting scheduler service to use HA-cluster. 
 ```
 export NOTIFICATION_SERVER_URI='node1_ip:50052,node2_ip:50052,node3_ip:50052'
 ```
+
+## Configure project.yaml
+If you are connecting the HA Notification service in your project, all you need to do is adding below configuration to project.yaml.
+```
+notification_uri: node1_ip:50052,node2_ip:50052,node3_ip:50052
+```
+
