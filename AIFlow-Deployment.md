@@ -68,27 +68,27 @@ start-airflow.sh $MYSQL_CONN
 ```
 
 ## CeleryExecutor
-1. Prepare broker and backend. Celery needs a broker and a result backend to distribute and store tasks. For more information about setting up broker and result backend, refer to the exhaustive [[Celery documentation on the topic|https://docs.celeryproject.org/en/latest/getting-started/]].
+1. Prepare broker and backend. Celery needs a broker and a result backend to distribute and store tasks. For more information about setting up the broker and result backend, refer to the exhaustive [[Celery documentation on the topic|https://docs.celeryproject.org/en/latest/getting-started/]].
 
 2. Set environment variables
 ```
 export AIRFLOW_HOME=~/airflow/home
 export MYSQL_CONN=mysql://username:password@database/table
 
-# You need to set the broker and result backend to value you set up in step1. 
+# You need to set the broker and result backend to the value you set up in step1. 
 # E.g. set both broker and result backend to redis://redis:6379/0.
 export BROKER_URL=redis://redis:6379/0
 export RESULT_BACKEND=redis://redis:6379/0
 ```
 
-3. Prepare the Airflow configuration. To enable CeleryExecutor of scheduler, you need to run following command on scheduler server and all celery workers to make sure the configuration among hosts are equivalent. The broker url and result backend you set up should be passed as well.
+3. Prepare the Airflow configuration. To enable CeleryExecutor of the scheduler, you need to run the following command on scheduler server and all celery workers to make sure the configurations among hosts are equivalent. The broker URL and result backend you set up should be passed as well.
 ```
 init-airflow-with-celery-executor.sh $MYSQL_CONN $BROKER_URL $RESULT_BACKEND
 ```
 
 4. Start Celery cluster.
 ```
-# Run following command on every Celery nodes in cluster, you may see ```celery@node_id ready.``` once worker started successfully.
+# Run following command on every Celery node in cluster, you may see ```celery@node_id ready.``` once worker started successfully.
 airflow celery worker
 ```
 
