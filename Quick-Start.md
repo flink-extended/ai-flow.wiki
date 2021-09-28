@@ -72,7 +72,7 @@ AIFlow Web started
 Airflow deploy path: /root/aiflow/airflow_deploy
 Visit http://127.0.0.1:8080/ to access the airflow web server.
 ```
-You may have noticed that some logs are related to Apache Airflow, that is because Apache Airflow is the default [[scheduler service|https://github.com/alibaba/flink-ai-extended/wiki/FlinkAIFlowDesign#scheduler-service]]. To check the scheduler started successfully, you can visit the AIFlow Web([http://127.0.0.1:8000](http://127.0.0.1:8000)) and Airflow Web([http://127.0.0.1:8080](http://127.0.0.1:8080)) with the default user name(admin) and password(admin).
+You may have noticed that some logs are related to Apache Airflow, that is because Apache Airflow is the default [[scheduler service|https://github.com/alibaba/flink-ai-extended/wiki/FlinkAIFlowDesign#scheduler-service]]. To check the scheduler started successfully, you can visit the AIFlow Web [**<u>[http://127.0.0.1:8000](http://127.0.0.1:8000)<u>**] and Airflow Web [**<u>[http://127.0.0.1:8080](http://127.0.0.1:8080)<u>**] with the default user name(admin) and password(admin).
 
 ![AIFlow Web UI](images/ai_flow_webui.jpg)
 
@@ -105,13 +105,13 @@ python /tmp/examples/demo/workflows/simple_workflow/simple_workflow.py
 ```
 You can view workflow definition in simple_workflow.py. There are 2 jobs in workflow, the first one runs `echo hello_1` once the workflow submitted and the second one runs `echo hello_2` after the first one finished.
 
-You can see the metadata and the graph of the workflow on the AIFlow Web: [http://127.0.0.1:8000](http://127.0.0.1:8000).
+You can see the metadata and the graph of the workflow on the AIFlow Web [<u>[http://127.0.0.1:8000](http://127.0.0.1:8000)<u>].
 
 ![The metadata of the simple_workflow](images/simple_workflow_metadata.jpg)
 
 ![The graph of the simple_workflow](images/simple_workflow_graph.jpg)
 
-You can see your workflow and the outputs of each job on the Airflow Web: [http://127.0.0.1:8080](http://127.0.0.1:8080).
+You can see your workflow and the outputs of each job on the Airflow Web [<u>[http://127.0.0.1:8080](http://127.0.0.1:8080)<u>].
 
 For more details about how to write your own workflow, please refer to [[Tutorial|Tutorial]].
 
