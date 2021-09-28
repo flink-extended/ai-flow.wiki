@@ -1,4 +1,5 @@
 # Quickstart
+
 The Quickstart will show you how to start AI Flow and help you get started with an example in AI Flow.
 
 - [Prepare Database](#prepare-database)
@@ -15,11 +16,15 @@ The Quickstart will show you how to start AI Flow and help you get started with 
 - [Troubleshooting](#troubleshooting)
 
 ## Prepare Database
+
 Currently only MySQL is supported to be used as storage backend.
 
 ### Install and Start MySQL Server
+
 If you've got a started MySQL Server somewhere, please skip this section.
+
 #### Locally
+
 Please refer to [[MySQL Installation|https://dev.mysql.com/doc/refman/8.0/en/installing.html]] to install MySQL locally.
 
 #### Docker
@@ -38,10 +43,13 @@ CREATE DATABASE aiflow CHARACTER SET utf8 COLLATE utf8_unicode_ci;
 ```
 
 ## Run AI Flow locally
+
 ### Install AI Flow
+
 Please refer to [[Install AIFlow|Install AIFlow]] for the installation guide.
 
 ### Start Servers
+
 As described in [[design doc|FlinkAIFlowDesign]],  AI Flow contains three long running services, Notification service, AI Flow Server and Scheduler service(Apache Airflow by default), you could start all services with a single scripts `start-all-aiflow-services.sh` as below. The mysql database that you prepared during [Prepare Database](#prepare-database) should be passed as parameter to store metadata.
 
 ```shell
@@ -64,11 +72,14 @@ AIFlow Web started
 Airflow deploy path: /root/aiflow/airflow_deploy
 Visit http://127.0.0.1:8080/ to access the airflow web server.
 ```
-You may have noticed that some logs are related to Apache Airflow, that is because Apache Airflow is the default [[scheduler service|https://github.com/alibaba/flink-ai-extended/wiki/FlinkAIFlowDesign#scheduler-service]]. To check the scheduler started successfully, you can visit the scheduler [[Web UI|http://127.0.0.1:8080]] with the default user name(admin) and password(admin).
+You may have noticed that some logs are related to Apache Airflow, that is because Apache Airflow is the default [[scheduler service|https://github.com/alibaba/flink-ai-extended/wiki/FlinkAIFlowDesign#scheduler-service]]. To check the scheduler started successfully, you can visit the AIFlow Web([http://127.0.0.1:8000](http://127.0.0.1:8000)) and Airflow Web([http://127.0.0.1:8080](http://127.0.0.1:8080)) with the default user name(admin) and password(admin).
+
+![AIFlow Web UI](images/ai_flow_webui.jpg)
 
 ## Run AI Flow in Docker
 
 ### Build Image
+
 Currently we have not publish an image to Docker Hub, but a Dockerfile is provided, which helps users start the servers and submit workflows. You can build an image from source with following commands:
 ```shell
 cd flink-ai-extended/flink-ai-flow
@@ -76,6 +87,7 @@ docker build --rm -t ai-flow:v1 .
 ```
 
 ### Start Servers In Docker
+
 Now you have an image named ai-flow with tag v1. You can run image with following command.
 ```shell
 docker run -it  -p 8080:8080 ai-flow:v1 /bin/bash
@@ -112,7 +124,9 @@ stop-all-aiflow-services.sh
 ```
 
 ## Troubleshooting
+
 ### 1. Can't connect to MySQL server in docker
+
 Detail message: `(2002, "Can't connect to MySQL server on '127.0.0.1' (115)")`
 
 If your MySQL server is started at your local machine, your need to replace `mysql://user:password@127.0.0.1/airflow` with `mysql://user:password@host.docker.internal/airflow`.
@@ -139,6 +153,7 @@ export TZ=America/Indiana/Indianapolis
 ### 4. ValueError: unknown locale: UTF-8
 
 You may meet this error with earlier version of Python, please set the environment variables like below.
+
 ```text
 export LANGUAGE=en_US.UTF-8
 export LANG=en_US.UTF-8
@@ -146,4 +161,3 @@ export LC_ALL=en_US.UTF-8
 export LC_CTYPE=en_US.UTF-8
 export LC_MESSAGES=en_US.UTF-8
 ```
-
