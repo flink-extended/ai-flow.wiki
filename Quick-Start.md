@@ -58,6 +58,8 @@ Try to create admin airflow user
 Admin user admin created
 Starting AIFlow Server
 AIFlow Server started
+Starting AIFlow Web
+AIFlow Web started
 ...
 Airflow deploy path: /root/aiflow/airflow_deploy
 Visit http://127.0.0.1:8080/ to access the airflow web server.
@@ -91,7 +93,7 @@ python /tmp/examples/demo/workflows/simple_workflow/simple_workflow.py
 ```
 You can view workflow definition in simple_workflow.py. There are 2 jobs in workflow, the first one runs `echo hello_1` once the workflow submitted and the second one runs `echo hello_2` after the first one finished.
 
-You can see your workflow and the outputs of each job on the [Airflow Web Server](http://127.0.0.1:8080/).
+You can see your workflow and the outputs of each job on the [AIFlow Web](http://127.0.0.1:8000/) and [Airflow Web](http://127.0.0.1:8080/).
 
 For more details about how to write your own workflow, please refer to [[Tutorial|Tutorial]].
 
