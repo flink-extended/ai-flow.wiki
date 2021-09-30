@@ -78,19 +78,11 @@ You may have noticed that some logs are related to Apache Airflow, that is becau
 
 ## Run AI Flow in Docker
 
-### Build Image
-
-Currently we have not publish an image to Docker Hub, but a Dockerfile is provided, which helps users start the servers and submit workflows. You can build an image from source with following commands:
-```shell
-cd flink-ai-extended/flink-ai-flow
-docker build --rm -t ai-flow:v1 .
-```
-
 ### Start Servers In Docker
 
 Now you have an image named ai-flow with tag v1. You can run image with following command.
 ```shell
-docker run -it  -p 8080:8080 ai-flow:v1 /bin/bash
+docker run -it  -p 8080:8080 flinkaiflow/flink-ai-flow:0.2.0 /bin/bash
 ```
 After that you can start servers within container same as [Start Servers Locally](#start-servers).
 
