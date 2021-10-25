@@ -14,7 +14,7 @@ Furthermore, in this workflow, the training job will be a periodical batch job u
 
 ## Configuration of Flink AI Flow Server
 To work with Flink AI Flow, we should add some configurations for Flink AI Flow Server.
-The config file, named as `aiflow_server.yaml`, should locate in `$AIRFLOW_HOME` or `~/airflow` directory.
+The config file, named as `aiflow_server.yaml`, should locate in `$AIFLOW_HOME` or `~/aiflow` directory.
 
 Remember to update fields according to your own environment.
 
@@ -22,7 +22,6 @@ Remember to update fields according to your own environment.
 ```yaml
  # Config of AI Flow Server
 # endpoint of AI Flow Server
-server_ip: localhost
 server_port: 50051
 # uri of database backend of AIFlow server
 db_uri: {db_uri} # sqlite:////path/to/airflow/aiflow.db or mysql://username:password@127.0.0.1/airflow
@@ -33,7 +32,7 @@ start_scheduler_service: True
 
 # whether to start the default notification service, default is True
 # start_default_notification: True
-# uri of the notification service. Use the server_ip: server_port if not set.
+# uri of the notification service. 
 # notification_uri: localhost:50051
 # scheduler config
 scheduler:
@@ -73,8 +72,7 @@ Now let's go over above config files one by one.
 Here is an example of the project.yaml for tutorial project.
 ```yaml
 project_name: tutorial_project
-server_ip: localhost
-server_port: 50051
+server_uri: localhost:50051
 blob:
   blob_manager_class: ai_flow_plugins.blob_manager_plugins.local_blob_manager.LocalBlobManager
 ```
@@ -82,13 +80,13 @@ In `project_name`, we define the project name, which will be the default namespa
 
 > Namespace in Flink AI Flow is used for isolation. Each workflow can only send events to its own namespace while it can listen on multiple namespaces. The reason for enabling listening on multiple namespaces is that the workflow could be triggered by external events from notification service.
 
-For `server_ip` and `server_port`,  they tell where the `AIFlowServer` is running on.
+For `server_uri`,  they tell where the `AIFlowServer` is running on.
 
 Then, we configure the `blob` property which tells Flink AI Flow where to execute workflows in this project(i.e., local or remote env).
 
 Here we choose to use `LocalBlobManager` and as a result, the project will run locally. 
 
-We currently also provide `OssBlobManager` which allows users to submit and run their workflow remotely.
+We currently also provide `OssBlobManager` and `HDFSBlobManager` which allows users to submit and run their workflow remotely.
 
 ### tutorial_workflow.yaml 
 Next, we will introduce how to write the workflow configuration yaml file.
@@ -385,5 +383,5 @@ You can view the prediction output under in the file `examples/tutorial_project/
 If you find any job fails, you can go to check logs under directory like `examples/tutorial_project/temp/tutorial_workflow/$jobname/202107xxxxx/logs`. The log files will give you the error information in detail. Also, checking the log in the airflow WebUI is also a good choice.
 
 ## Conclusion
-Congratulations! You have been equipped with necessary knowledge to write your own workflow. For further reading, you can check our design doc, [API doc](https://flink-ai-flow.readthedocs.io/en/latest/index.html) and [examples](https://github.com/alibaba/flink-ai-extended/tree/master/flink-ai-flow/examples). 
+Congratulations! You have been equipped with necessary knowledge to write your own workflow. For further reading, you can check our design doc, [API doc](https://ai-flow.readthedocs.io/en/latest/index.html) and [examples](https://github.com/flink-extended/ai-flow/tree/master/examples/). 
 
