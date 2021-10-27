@@ -1,4 +1,4 @@
-Flink AI Flow 0.1.0 is our latest stable release.
+AI Flow 0.2.1 is our latest stable release.
 
 # Python API Document
 
