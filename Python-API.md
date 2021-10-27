@@ -4,4 +4,4 @@ Flink AI Flow 0.1.0 is our latest stable release.
 
 * The Python API document of master branch: [https://ai-flow.readthedocs.io/en/latest](https://ai-flow.readthedocs.io/en/latest)
 
-* The Python API document of latest stable release branch: [https://ai-flow.readthedocs.io/en/ai-flow-release-0.2](https://ai-flow.readthedocs.io/en/ai-flow-release-0.2)
+* The Python API document of latest stable release branch: [https://ai-flow.readthedocs.io/en/release-0.2](https://ai-flow.readthedocs.io/en/release-0.2)
