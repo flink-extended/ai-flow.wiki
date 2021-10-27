@@ -20,3 +20,4 @@
 
 * [[Design | Design]]
 * [[Plugins | Plugins]]
+* [[Contribution | Contribution]]
