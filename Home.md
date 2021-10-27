@@ -50,12 +50,12 @@ Please refer to the [[Python API]] to find the details of the API supported by F
 
 ### Design
 
-If you are interested in design principles of Flink AI Flow, please see the [[Design]] for more details.
+If you are interested in design principles of Flink AI Flow, please see the [[Overall Design]] for more details.
 
 ### Examples
 
 We have provided some examples of Flink AI Flow to help you get a better understanding of how to write a workflow.
-Please see the [Examples](https://github.com/alibaba/flink-ai-extended/tree/master/flink-ai-flow/examples/) directory.
+Please see the [Examples](https://github.com/flink-extended/ai-flow/tree/master/examples) directory.
 
 
 ## Reporting bugs
@@ -66,10 +66,11 @@ as well.
 
 ## Contributing
 
-We happily welcome contributions to Flink AI Flow. Please see our [contribution guide](https://github.com/alibaba/flink-ai-extended/blob/master/CONTRIBUTING.md) for details.
+We happily welcome contributions to Flink AI Flow. Please see our [Contribution Guide](https://github.com/alibaba/flink-ai-extended/blob/master/CONTRIBUTING.md) for details.
 
 
 ## Contact Us
+
 For more information, you can join the **Flink AI Flow Users Group** on [DingTalk](https://www.dingtalk.com) to contact us.
 The number of the DingTalk group is `35876083`. 
 
