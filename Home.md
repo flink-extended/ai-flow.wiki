@@ -50,7 +50,7 @@ Please refer to the [[Python API]] to find the details of the API supported by F
 
 ### Design
 
-If you are interested in design principles of Flink AI Flow, please see the [[Overall Design]] for more details.
+If you are interested in design principles of Flink AI Flow, please see the [[Design]] for more details.
 
 ### Examples
 
