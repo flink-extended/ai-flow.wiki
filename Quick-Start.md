@@ -46,11 +46,11 @@ CREATE DATABASE aiflow CHARACTER SET utf8 COLLATE utf8_unicode_ci;
 
 ### Install AI Flow
 
-Please refer to [[Install AIFlow|Install AIFlow]] for the installation guide.
+Please refer to [[Installation]] for the installation guide.
 
 ### Start Servers
 
-As described in [[design doc|FlinkAIFlowDesign]],  AI Flow contains three long running services, Notification service, AI Flow Server and Scheduler service(Apache Airflow by default), you could start all services with a single scripts `start-all-aiflow-services.sh` as below. The mysql database that you prepared during [Prepare Database](#prepare-database) should be passed as parameter to store metadata.
+As described in [[Design]],  AI Flow contains three long running services, Notification service, AI Flow Server and Scheduler service(Apache Airflow by default), you could start all services with a single scripts `start-all-aiflow-services.sh` as below. The mysql database that you prepared during [Prepare Database](#prepare-database) should be passed as parameter to store metadata.
 
 ```shell
 start-all-aiflow-services.sh mysql://aiflow:aiflow@127.0.0.1/aiflow
