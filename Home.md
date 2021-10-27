@@ -66,7 +66,7 @@ as well.
 
 ## Contributing
 
-We happily welcome contributions to Flink AI Flow. Please see our [Contribution Guide](https://github.com/alibaba/flink-ai-extended/blob/master/CONTRIBUTING.md) for details.
+We happily welcome contributions to Flink AI Flow. Please see our [[Contribution]] for details.
 
 
 ## Contact Us
