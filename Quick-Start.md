@@ -72,7 +72,7 @@ AIFlow Web started
 Airflow deploy path: /root/aiflow/airflow_deploy
 Visit http://127.0.0.1:8080/ to access the airflow web server.
 ```
-You may have noticed that some logs are related to Apache Airflow, that is because Apache Airflow is the default [[scheduler service|https://github.com/alibaba/flink-ai-extended/wiki/FlinkAIFlowDesign#scheduler-service]]. To check the scheduler started successfully, you can visit the AIFlow Web [**<u>[http://127.0.0.1:8000](http://127.0.0.1:8000)<u>**] and Airflow Web [**<u>[http://127.0.0.1:8080](http://127.0.0.1:8080)<u>**] with the default user name(admin) and password(admin).
+You may have noticed that some logs are related to Apache Airflow, that is because Apache Airflow is the default [[Scheduler Service|https://github.com/flink-extended/ai-flow/wiki/Design#scheduler-service]]. To check the scheduler started successfully, you can visit the AIFlow Web [<u>[http://127.0.0.1:8000](http://127.0.0.1:8000)<u>] and Airflow Web [<u>[http://127.0.0.1:8080](http://127.0.0.1:8080)<u>] with the default user name(admin) and password(admin).
 
 ![AIFlow Web UI](images/ai_flow_webui.jpg)
 
