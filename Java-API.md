@@ -1,4 +1,4 @@
-Flink AI Flow 0.1.0 is our latest stable release.
+Flink AI Flow 0.2.1 is our latest stable release.
 
 # Maven Dependencies
 
@@ -10,7 +10,7 @@ You can add the following dependencies to your `pom.xml` to include AIFlow Servi
 <dependency>
   <groupId>org.aiflow</groupId>
   <artifactId>aiflow-client</artifactId>
-  <version>0.1.0</version>
+  <version>0.2.1</version>
 </dependency>
 ```
 
@@ -22,7 +22,7 @@ You can add the following dependencies to your `pom.xml` to include a Notificati
 <dependency>
   <groupId>org.aiflow</groupId>
   <artifactId>notification-client</artifactId>
-  <version>0.1.0</version>
+  <version>0.2.1</version>
 </dependency>
 ```
 
