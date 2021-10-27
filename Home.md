@@ -46,11 +46,11 @@ You can follow our [[Quick Start]] to get your hands on AI Flow quickly. Besides
 
 ### API
 
-Please refer to the [API Documentation](https://flink-ai-flow-doc.readthedocs.io/en/latest/) to find the details of the API supported by Flink AI Flow.
+Please refer to the [[Python API]] to find the details of the API supported by Flink AI Flow.
 
 ### Design
 
-If you are interested in design principles of Flink AI Flow, please see the [Design Documentation](https://github.com/alibaba/flink-ai-extended/wiki/FlinkAIFlowDesign) for more details.
+If you are interested in design principles of Flink AI Flow, please see the [[Design]] for more details.
 
 ### Examples
 
@@ -59,6 +59,7 @@ Please see the [Examples](https://github.com/alibaba/flink-ai-extended/tree/mast
 
 
 ## Reporting bugs
+
 If you encounter any issues please open an issue in GitHub and we encourage you to provide a patch through GitHub pull request
 as well.
 
