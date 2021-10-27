@@ -1,6 +1,6 @@
 ### Contents
 
-* [[Home | https://github.com/alibaba/flink-ai-extended/wiki]]
+* [[Home | Home]]
 
 #### User Guide
 
