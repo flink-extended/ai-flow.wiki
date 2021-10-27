@@ -198,14 +198,14 @@ It now provides 3 types of plugin interfaces:
 1. Scheduler plugin: It provides an interface to integrate with the scheduler. 
    Users can implement this interface to connect to different schedulers, such as AirFlow.
    
-   Scheduler plugin interface definition: [Scheduler Interface](https://github.com/alibaba/flink-ai-extended/blob/master/flink-ai-flow/ai_flow/plugin_interface/scheduler_interface.py)
+   Scheduler plugin interface definition: [Scheduler Interface](https://github.com/flink-extended/ai-flow/tree/master/ai_flow/plugin_interface/scheduler_interface.py)
 
 2. Job plugin: It provides an interface for docking different types of jobs. 
    Users can implement this interface to dock different types of jobs, such as Bash job, Python job, etc.
 
-   Job plugin interface definition: [Job Plugin Interface](https://github.com/alibaba/flink-ai-extended/blob/master/flink-ai-flow/ai_flow/plugin_interface/job_plugin_interface.py)
+   Job plugin interface definition: [Job Plugin Interface](https://github.com/flink-extended/ai-flow/tree/master/ai_flow/plugin_interface/job_plugin_interface.py)
 
 3. BlobManager plugin: It provides an interface to store the project code in different media. 
    Users can implement this interface to store the project code in different storage media, such as oss, hdfs, etc.
    
-   BlobManager plugin interface definition: [BlobManager Interface](https://github.com/alibaba/flink-ai-extended/blob/master/flink-ai-flow/ai_flow/plugin_interface/blob_manager_interface.py)
+   BlobManager plugin interface definition: [BlobManager Interface](https://github.com/flink-extended/ai-flow/tree/master/ai_flow/plugin_interface/blob_manager_interface.py)
