@@ -16,7 +16,7 @@ Implement the plugins
 ### Implement a job plugin
 Before we explain how to implement a job plugin, it is helpful to understand how AIFlow takes the user processing logic, compiles them into executable jobs and schedules the jobs to run.
 
-As explained in the [overall design](https://github.com/alibaba/flink-ai-extended/wiki/FlinkAIFlowDesign), users of AIFlow describe each job in a `with` block which defines the job name and corresponding `JobConfig`. Inside each `with` block, users can define the logic of the job by connecting several `AINode` with `DataEdge`, where each `AINode` has a processor hosting the processing logic. All the connected `AINode`s within the `with` block compose an `AISubGraph`. Therefore, each `Job` in AIFlow is associated with a `JobConfig` and an `AISubGraph`. 
+As explained in the [[Design]], users of AIFlow describe each job in a `with` block which defines the job name and corresponding `JobConfig`. Inside each `with` block, users can define the logic of the job by connecting several `AINode` with `DataEdge`, where each `AINode` has a processor hosting the processing logic. All the connected `AINode`s within the `with` block compose an `AISubGraph`. Therefore, each `Job` in AIFlow is associated with a `JobConfig` and an `AISubGraph`. 
 
 In order to run the `AISubGraph`, AIFlow relies on `JobGenerator`s to translate the `AISubGraph` to an executable `Job` format which can then be submitted and run by a corresponding `JobController`.
 
@@ -28,8 +28,8 @@ With that, in order to create a job plugin one will need to implement the follow
 4. A subclass of ``ai_flow.plugins_interface.job_plugin_interface.JobPluginFactory`` to let AIFlow discover and use the plugin.
 
 The implementation of Python job plugin and Flink job plugin might be good examples for new implementations. 
-In the implementation for Python engine, [PythonJobGenerator](https://github.com/alibaba/flink-ai-extended/blob/f83b5d661240c45c767002767c0cbddc847fff81/flink-ai-flow/ai_flow_plugins/job_plugins/python/python_job_plugin.py#L59) generates the Python modules described by [PythonJob](https://github.com/alibaba/flink-ai-extended/blob/f83b5d661240c45c767002767c0cbddc847fff81/flink-ai-flow/ai_flow_plugins/job_plugins/python/python_job_plugin.py#L39).
-The [PythonJobController](https://github.com/alibaba/flink-ai-extended/blob/f83b5d661240c45c767002767c0cbddc847fff81/flink-ai-flow/ai_flow_plugins/job_plugins/python/python_job_plugin.py#L71) controls the Python job submission which returns the [PythonJobHandle](https://github.com/alibaba/flink-ai-extended/blob/f83b5d661240c45c767002767c0cbddc847fff81/flink-ai-flow/ai_flow_plugins/job_plugins/python/python_job_plugin.py#L50) which again can be passed to the PythonJobController to stop and clean the corresponding Python job.
+In the implementation for Python engine, [PythonJobGenerator](https://github.com/flink-extended/ai-flow/tree/master/ai_flow_plugins/job_plugins/python/python_job_plugin.py#L61) generates the Python modules described by [PythonJob](https://github.com/flink-extended/ai-flow/tree/master/ai_flow_plugins/job_plugins/python/python_job_plugin.py#L41).
+The [PythonJobController](https://github.com/flink-extended/ai-flow/tree/master/ai_flow_plugins/job_plugins/python/python_job_plugin.py#L85) controls the Python job submission which returns the [PythonJobHandle](https://github.com/flink-extended/ai-flow/tree/master/ai_flow_plugins/job_plugins/python/python_job_plugin.py#L52) which again can be passed to the PythonJobController to stop and clean the corresponding Python job.
 
 ### Register a job plugin
 The job plugins can only be used after they are registered. To register a job plugin, make sure that:
@@ -66,7 +66,7 @@ AIFlow relies on a blob manager to upload and download the artifacts. The blob m
 ### Implement a blob manager plugin
 To create a blob manager plugin, one needs to implement a subclass of ``ai_flow.plugin_interface.blob_manager_interface.BlobManager`` to upload and download artifacts. To take configurations upon construction, the subclass should have a `__init__(self, config: Dict)` method. The configurations can be added when one setup AIFlow to use the custom blob manager (see next section).
 
-The [OssBlobManager](https://github.com/alibaba/flink-ai-extended/blob/master/flink-ai-flow/ai_flow_plugins/blob_manager_plugins/oss_blob_manager.py) is a good example for the other implementations.
+The [OssBlobManager](https://github.com/flink-extended/ai-flow/tree/master/ai_flow_plugins/blob_manager_plugins/oss_blob_manager.py) is a good example for the other implementations.
 
 ### Use a custom blob manager
 To use a custom blob manager, users can set the ``blob.blob_manager_class`` config in the project configuration yaml file to specify the blob manager class and additional configurations. For example, the following configuration snippet sets up the OSS Blob Manager,
