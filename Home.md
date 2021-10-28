@@ -27,7 +27,8 @@ You can use AI Flow to do the following:
 4. Publish and subscribe various events and take corresponding actions.
 
 To support online machine learning scenarios, notification service and event-based schedulers are introduced.
-Flink AI Flow's current components are:
+
+AI Flow's current components are:
 
 1. SDK: It defines how to build a machine learning workflow and contains the api of the Flink AI Flow.
 
@@ -64,11 +65,11 @@ as well.
 
 ## Contribution
 
-We happily welcome contributions to Flink AI Flow. Please see our [[Contribution]] for details.
+We happily welcome contributions to AI Flow. Please see our [[Contribution]] for details.
 
 ## Contact Us
 
-For more information, you can join the **Flink AI Flow Users Group** on [DingTalk](https://www.dingtalk.com) to contact us.
+For more information, you can join the **AI Flow Users Group** on [DingTalk](https://www.dingtalk.com) to contact us.
 The number of the DingTalk group is `35876083`. 
 
 You can also join the group by scanning the QR code below:
