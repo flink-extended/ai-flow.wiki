@@ -1,8 +1,8 @@
-# Flink AI Flow
-
+# AI Flow
 
 ## Introduction
-Flink AI Flow is an open source framework that bridges big data and artificial intelligence. 
+
+AI Flow is an open source framework that bridges big data and artificial intelligence. 
 It manages the entire machine learning project lifecycle as a unified workflow, including feature engineering, 
 model training, model evaluation, model service, model inference, monitoring, etc. 
 Throughout the entire workflow, Flink is used as the general purpose computing engine.
@@ -13,7 +13,8 @@ Flink AI Flow also supports workflows that contain streaming jobs. Such capabili
 real-time machine learning systems as well as other real-time workflows in general.
 
 ## Features
-You can use Flink AI Flow to do the following:
+
+You can use AI Flow to do the following:
 
 [[/images/functions.png]]
 
@@ -24,7 +25,6 @@ You can use Flink AI Flow to do the following:
 3. Schedule and run the machine learning workflows from end to end.
 
 4. Publish and subscribe various events and take corresponding actions.
-
 
 To support online machine learning scenarios, notification service and event-based schedulers are introduced.
 Flink AI Flow's current components are:
@@ -46,28 +46,25 @@ You can follow our [[Quick Start]] to get your hands on AI Flow quickly. Besides
 
 ### API
 
-Please refer to the [[Python API]] to find the details of the API supported by Flink AI Flow.
+Please refer to the [[Python API]] to find the details of the API supported by AI Flow.
 
 ### Design
 
-If you are interested in design principles of Flink AI Flow, please see the [[Design]] for more details.
+If you are interested in design principles of AI Flow, please see the [[Design]] for more details.
 
 ### Examples
 
 We have provided some examples of Flink AI Flow to help you get a better understanding of how to write a workflow.
 Please see the [Examples](https://github.com/flink-extended/ai-flow/tree/master/examples) directory.
 
-
 ## Reporting bugs
 
 If you encounter any issues please open an issue in GitHub and we encourage you to provide a patch through GitHub pull request
 as well.
 
-
-## Contributing
+## Contribution
 
 We happily welcome contributions to Flink AI Flow. Please see our [[Contribution]] for details.
-
 
 ## Contact Us
 
